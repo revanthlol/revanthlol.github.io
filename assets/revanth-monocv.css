@@ -272,20 +272,20 @@ body[data-framer-theme="dark"] .rev-tk-mono { filter: invert(1); }
 }
 .sws-heading {
   font-weight: 600;
-  font-size: clamp(28px, 3.6vw, 48px);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  font-size: clamp(22px, 2.1vw, 27px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
-.sws-heading .sws-hl { display: block; }
+.sws-heading .sws-hl { display: inline; }
 .sws-count {
-  font-size: 0.34em;
+  font-size: 0.56em;
   letter-spacing: 0;
-  vertical-align: top;
-  margin-left: 0.3em;
+  vertical-align: super;
+  margin-left: 0.25em;
   color: var(--sws-muted);
   font-variant-numeric: tabular-nums;
-  position: relative;
-  top: 0.35em;
+  font-weight: 500;
 }
 .sws-cta {
   flex: none;

@@ -242,7 +242,7 @@
     const wrap = document.createElement("div");
     wrap.innerHTML = swsMarkup(
       TOP5,
-      `<span class="sws-hl">Selected</span><span class="sws-hl">work<span class="sws-count">(${String(ALL_PROJECTS.length).padStart(2, "0")})</span></span>`,
+      `<span class="sws-hl">Selected work</span><span class="sws-count">(${String(ALL_PROJECTS.length).padStart(2, "0")})</span>`,
       `<a class="sws-cta" href="${esc(BASE + "/projects.html")}">All projects ${ARROW_SVG}</a>`,
       "rev-monocv-sws"
     );
@@ -264,7 +264,7 @@
     if (PAGE === "projects") {
       page.innerHTML = back + swsMarkup(
         ALL_PROJECTS,
-        `<span class="sws-hl">All</span><span class="sws-hl">projects<span class="sws-count">(${String(ALL_PROJECTS.length).padStart(2, "0")})</span></span>`,
+        `<span class="sws-hl">All projects</span><span class="sws-count">(${String(ALL_PROJECTS.length).padStart(2, "0")})</span>`,
         "",
         "rev-monocv-all"
       );
