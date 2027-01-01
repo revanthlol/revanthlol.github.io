@@ -552,6 +552,9 @@
   let lastRun = 0;
 
   function run() {
+    // CRITICAL: never mutate Framer's SSR DOM before React finishes hydrateRoot(),
+    // otherwise React catches a hydration mismatch and wipes/re-renders the whole tree!
+    if (!window.__mcvHydrated) return;
     applySavedThemeEarly();
     replaceMedia();
     patchLinksAndCopy();
@@ -572,25 +575,41 @@
   }
 
   bindPageTransitions();
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-  else run();
 
   let timer = 0;
-  observer = new MutationObserver(() => {
-    if (settled) return;
-    clearTimeout(timer);
-    timer = setTimeout(run, 60);
-  });
-  observer.observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(run, 300);
-  setTimeout(run, 900);
-  setTimeout(() => {
+  function startAfterHydration() {
     run();
-    hideLoader();
-    if (observer && isPageMounted()) {
-      observer.disconnect();
-      observer = null;
-      settled = true;
+    if (!observer && !settled) {
+      observer = new MutationObserver(() => {
+        if (settled) return;
+        clearTimeout(timer);
+        timer = setTimeout(run, 60);
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
     }
-  }, 2400);
+    setTimeout(run, 250);
+    setTimeout(run, 800);
+    setTimeout(() => {
+      run();
+      hideLoader();
+      if (observer && isPageMounted()) {
+        observer.disconnect();
+        observer = null;
+        settled = true;
+      }
+    }, 2000);
+  }
+
+  if (window.__mcvHydrated) {
+    startAfterHydration();
+  } else {
+    window.addEventListener("mcv:hydrated", startAfterHydration, { once: true });
+    // Hard safety net in case mcv:hydrated ever fails to fire
+    setTimeout(() => {
+      if (!window.__mcvHydrated) {
+        window.__mcvHydrated = true;
+        startAfterHydration();
+      }
+    }, 3400);
+  }
 })();
