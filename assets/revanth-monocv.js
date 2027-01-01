@@ -182,21 +182,29 @@
   }
 
   function initSelectedWorkScroll(root, opts) {
-    const lo = (opts && opts.minScale) ?? 0.4;
-    const zoomAmount = (opts && opts.zoom) ?? 0.25;
-    const fill = ((opts && opts.fillAt) ?? 30) / 100;
+    // Direct port of Selected Work Scroll's smooth animation engine (@dharunkumar290 / bydot.co):
+    // - Exponential chase easing (k = 1 - exp(-dt * rate)) so cards glide fluidly on every scroll
+    // - Grows from top-right corner (transform-origin: 100% 0) while settling from close crop (zoom)
+    // - Permanent GPU layers (no mid-scroll will-change toggling hitch!) + root IntersectionObserver
+    const lo = Math.min(1, Math.max(0.1, Number((opts && opts.minScale) ?? 0.4) || 0));
+    const zoomAmount = Math.min(0.8, Math.max(0, Number((opts && opts.zoom) ?? 0.25) || 0));
+    const fill = Math.min(0.9, Math.max(0, (Number((opts && opts.fillAt) ?? 30) || 0) / 100));
+    const soft = Math.min(1, Math.max(0, Number((opts && opts.smoothness) ?? 0.5) || 0));
     const shrinkOnExit = !(opts && opts.shrinkOnExit === false);
+
     const rows = Array.from(root.querySelectorAll(".sws-row"));
     const frames = rows.map(r => r.querySelector(".sws-frame"));
     const pics = rows.map(r => r.querySelector(".sws-img"));
     const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
     const smooth = v => v * v * (3 - 2 * v);
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const draw = (i, s, min) => {
-      if (frames[i]) frames[i].style.transform = `scale(${s.toFixed(4)})`;
-      if (pics[i]) {
-        const z = 1 + zoomAmount * (min < 1 ? clamp01((1 - s) / (1 - min)) : 0);
-        pics[i].style.transform = `scale(${z.toFixed(4)})`;
+      const frame = frames[i];
+      if (frame) frame.style.transform = `scale(${s.toFixed(4)})`;
+      const pic = pics[i];
+      if (pic) {
+        pic.style.transform = `scale(${(1 + zoomAmount * (min < 1 ? clamp01((1 - s) / (1 - min)) : 0)).toFixed(4)})`;
       }
     };
     if (reduce) {
@@ -204,8 +212,14 @@
       return;
     }
 
-    // Exact SelectedWorkScroll math (top-right corner grow + close-crop settle + shrink on exit),
-    // optimized with cached row offsets (zero layout thrash) and viewport-scoped will-change.
+    const current = rows.map(() => lo);
+    const rate = 34 - soft * 28;
+    let visible = true;
+    let raf = 0;
+    let last = 0;
+    let lastMin = -1;
+
+    // Cache vertical offsets (updated on resize / load) so the rAF loop never forces layout reflow
     let tops = [], heights = [], rootW = root.clientWidth;
     const measure = () => {
       const sy = window.scrollY || 0;
@@ -213,51 +227,62 @@
       tops = rows.map(r => r.getBoundingClientRect().top + sy);
       heights = rows.map(r => r.offsetHeight || 1);
     };
-    const active = rows.map(() => false);
-    const lastS = rows.map(() => -1);
-    let raf = 0;
-    const minNow = () => (rootW < 560 ? Math.max(lo, 0.62) : lo);
 
-    const paint = () => {
-      raf = 0;
+    const minNow = () => (rootW < 560 ? Math.max(lo, 0.62) : lo);
+    const targets = () => {
       const sy = window.scrollY || 0;
       const h = window.innerHeight || 1;
       const min = minNow();
-      for (let i = 0; i < rows.length; i++) {
+      return rows.map((_, i) => {
         const top = tops[i] - sy;
         const tall = heights[i];
-        const inView = top <= h + 60 && top >= -tall - 60;
-        if (inView !== active[i]) {
-          active[i] = inView;
-          rows[i].classList.toggle("is-active", inView);
-        }
-        if (!inView) {
-          const edge = top > h ? min : lo;
-          if (Math.abs(lastS[i] - edge) > 0.005) {
-            lastS[i] = edge;
-            draw(i, edge, min);
-          }
-          continue;
-        }
         const fullAt = Math.max(0, Math.min(h * fill, h - tall));
         const grow = smooth(clamp01((h - top) / Math.max(1, h - fullAt)));
         const leave = shrinkOnExit ? smooth(clamp01((-tall * 0.08 - top) / (tall * 0.85))) : 0;
-        const s = min + (1 - min) * grow * (1 - leave);
-        if (Math.abs(lastS[i] - s) > 0.001) {
-          lastS[i] = s;
-          draw(i, s, min);
-        }
-      }
+        return min + (1 - min) * grow * (1 - leave);
+      });
     };
 
-    const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const tick = now => {
+      raf = 0;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
+      last = now;
+      const goal = targets();
+      const min = minNow();
+      const minChanged = min !== lastMin;
+      lastMin = min;
+      const k = 1 - Math.exp(-dt * rate);
+      let moving = false;
+      for (let i = 0; i < goal.length; i++) {
+        const g = goal[i];
+        const prev = current[i];
+        const next = prev + (g - prev) * k;
+        const val = Math.abs(g - next) < 0.0006 ? g : next;
+        if (val !== g) moving = true;
+        if (minChanged || val !== prev) {
+          current[i] = val;
+          draw(i, val, min);
+        }
+      }
+      if (moving && visible) raf = requestAnimationFrame(tick);
+      else last = 0;
+    };
+
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(tick); };
     const remeasure = () => { measure(); kick(); };
 
     measure();
-    paint();
+    rows.forEach((_, i) => draw(i, current[i], minNow()));
+    kick();
     window.addEventListener("scroll", kick, { passive: true });
     window.addEventListener("resize", remeasure, { passive: true });
     window.addEventListener("load", remeasure, { once: true });
+
+    const visIo = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) kick();
+    }, { rootMargin: "15% 0px" });
+    visIo.observe(root);
     new ResizeObserver(remeasure).observe(root);
 
     root.setAttribute("data-ready", "");
@@ -267,7 +292,7 @@
         e.target.setAttribute("data-in", "");
         io.unobserve(e.target);
       });
-    }, { threshold: 0.06, rootMargin: "0px 0px 40px 0px" });
+    }, { threshold: 0.1 });
     rows.forEach(r => {
       r.addEventListener("focusin", () => r.setAttribute("data-in", ""));
       io.observe(r);
