@@ -194,53 +194,70 @@
     const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
     const smooth = v => v * v * (3 - 2 * v);
     const draw = (i, s, min) => {
-      if (frames[i]) frames[i].style.transform = `scale(${s.toFixed(4)})`;
-      if (pics[i]) pics[i].style.transform = `scale(${(1 + zoomAmount * (min < 1 ? clamp01((1 - s) / (1 - min)) : 0)).toFixed(4)})`;
+      if (frames[i]) frames[i].style.transform = `scale3d(${s.toFixed(4)},${s.toFixed(4)},1)`;
+      if (pics[i]) {
+        const z = 1 + zoomAmount * (min < 1 ? clamp01((1 - s) / (1 - min)) : 0);
+        pics[i].style.transform = `scale3d(${z.toFixed(4)},${z.toFixed(4)},1)`;
+      }
     };
     if (reduce) {
       rows.forEach((_, i) => draw(i, 1, 1));
       return;
     }
-    const current = rows.map(() => lo);
-    const rate = 34 - soft * 28;
-    let raf = 0, last = 0;
-    const minNow = () => (root.clientWidth < 560 ? Math.max(lo, 0.62) : lo);
-    const targets = () => {
+
+    // Cache row vertical geometry once (re-measured only on resize/image load) —
+    // ZERO getBoundingClientRect() layout thrashing during scroll!
+    let cachedTops = [];
+    let cachedHeights = [];
+    let rootW = root.clientWidth;
+    const measure = () => {
+      const sy = window.scrollY || 0;
+      rootW = root.clientWidth;
+      cachedTops = rows.map(r => r.getBoundingClientRect().top + sy);
+      cachedHeights = rows.map(r => r.offsetHeight || 1);
+    };
+
+    const current = rows.map(() => -1);
+    let raf = 0;
+    const minNow = () => (rootW < 560 ? Math.max(lo, 0.62) : lo);
+
+    const paintFrame = () => {
+      raf = 0;
+      const sy = window.scrollY || 0;
       const h = window.innerHeight || 1;
       const min = minNow();
-      return rows.map(row => {
-        const box = row.getBoundingClientRect();
-        const top = box.top;
-        const tall = box.height || 1;
+      for (let i = 0; i < rows.length; i++) {
+        const top = cachedTops[i] - sy;
+        const tall = cachedHeights[i];
+        // Skip rows far outside viewport — avoids touching 20 layers every frame
+        if (top > h + tall * 0.6 || top < -tall * 1.6) {
+          const edge = top > h ? min : lo;
+          if (Math.abs(current[i] - edge) > 0.002) {
+            current[i] = edge;
+            draw(i, edge, min);
+          }
+          continue;
+        }
         const fullAt = Math.max(0, Math.min(h * fill, h - tall));
         const grow = smooth(clamp01((h - top) / Math.max(1, h - fullAt)));
         const leave = shrinkOnExit ? smooth(clamp01((-tall * 0.08 - top) / (tall * 0.85))) : 0;
-        return min + (1 - min) * grow * (1 - leave);
-      });
+        const s = min + (1 - min) * grow * (1 - leave);
+        if (Math.abs(current[i] - s) > 0.0008) {
+          current[i] = s;
+          draw(i, s, min);
+        }
+      }
     };
-    const tick = now => {
-      raf = 0;
-      const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
-      last = now;
-      const goal = targets();
-      const min = minNow();
-      const k = 1 - Math.exp(-dt * rate);
-      let moving = false;
-      goal.forEach((g, i) => {
-        const next = current[i] + (g - current[i]) * k;
-        current[i] = Math.abs(g - next) < 0.0006 ? g : next;
-        if (current[i] !== g) moving = true;
-        draw(i, current[i], min);
-      });
-      if (moving) raf = requestAnimationFrame(tick);
-      else last = 0;
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    rows.forEach((_, i) => draw(i, current[i], minNow()));
-    kick();
+
+    const kick = () => { if (!raf) raf = requestAnimationFrame(paintFrame); };
+    const remeasureAndKick = () => { measure(); kick(); };
+
+    measure();
+    paintFrame();
     window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick, { passive: true });
-    new ResizeObserver(kick).observe(root);
+    window.addEventListener("resize", remeasureAndKick, { passive: true });
+    window.addEventListener("load", remeasureAndKick, { once: true });
+    new ResizeObserver(remeasureAndKick).observe(root);
 
     root.setAttribute("data-ready", "");
     const io = new IntersectionObserver(entries => {
@@ -249,7 +266,7 @@
         e.target.setAttribute("data-in", "");
         io.unobserve(e.target);
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.06, rootMargin: "0px 0px 40px 0px" });
     rows.forEach(r => {
       r.addEventListener("focusin", () => r.setAttribute("data-in", ""));
       io.observe(r);
@@ -276,7 +293,7 @@
               `</div>` +
             `</div>` +
             `<div class="sws-media"><div class="sws-frame" style="transform:scale(0.4)"><div class="sws-zoom">` +
-              `<img class="sws-img" src="${esc(asset("assets/projects/" + p.slug + ".webp"))}" alt="${esc(p.name)}" loading="lazy" decoding="async" style="transform:scale(1.25)">` +
+              `<img class="sws-img" src="${esc(asset("assets/projects/" + p.slug + ".webp"))}" alt="${esc(p.name)}" loading="eager" decoding="async" style="transform:scale3d(1.25,1.25,1)">` +
             `</div></div></div>` +
           `</li>`
         )).join("") +
@@ -492,19 +509,51 @@
     }, 450);
   }
 
+  let preloading = false;
+  function preloadAllAssets() {
+    if (preloading) return Promise.resolve();
+    preloading = true;
+    // Switch any lazy images to eager and pre-decode everything behind the loading screen
+    // so scrolling down never triggers image decode stutter or layout shifts!
+    const imgs = Array.from(document.querySelectorAll("img"));
+    const imgJobs = imgs.map(img => {
+      img.loading = "eager";
+      if (img.complete && img.naturalWidth > 0) {
+        return typeof img.decode === "function" ? img.decode().catch(() => {}) : Promise.resolve();
+      }
+      return new Promise(res => {
+        const done = () => {
+          if (typeof img.decode === "function") img.decode().catch(() => {}).finally(res);
+          else res();
+        };
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", res, { once: true });
+        setTimeout(res, 1600);
+      });
+    });
+    const fontJob = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+    return Promise.race([
+      Promise.all([fontJob, Promise.all(imgJobs)]),
+      new Promise(res => setTimeout(res, 2200))
+    ]);
+  }
+
   function revealWhenReady() {
     if (loaderHidden) return;
     if (!isPageMounted()) return;
     if (document.readyState !== "complete") return;
-    // Wait a tiny beat so Framer hydration, fonts & EdgeRulers finish settling underneath
-    const elapsed = performance.now() - LOADER_START;
-    const wait = Math.max(0, 520 - elapsed);
-    setTimeout(() => {
+    if (preloading) return;
+    preloadAllAssets().then(() => {
       if (loaderHidden) return;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(hideLoader);
-      });
-    }, wait);
+      const elapsed = performance.now() - LOADER_START;
+      const wait = Math.max(0, 480 - elapsed);
+      setTimeout(() => {
+        if (loaderHidden) return;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(hideLoader);
+        });
+      }, wait);
+    });
   }
 
   function bindPageTransitions() {
