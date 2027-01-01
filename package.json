@@ -1,0 +1,10 @@
+{
+  "name": "_home_rev_documents_projects_revanth-monocv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static HTML clone of https://monocv.framer.website/",
+  "scripts": {
+    "preview": "npx serve .",
+    "start": "npx serve ."
+  }
+}

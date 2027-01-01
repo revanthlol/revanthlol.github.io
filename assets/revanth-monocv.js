@@ -1,0 +1,596 @@
+(function () {
+  const BASE = document.body.getAttribute("data-mc-base") || ".";
+  const PAGE = document.body.getAttribute("data-mc-page") || "home";
+  const SLUG = document.body.getAttribute("data-mc-slug") || "";
+  const ALL_PROJECTS = [{"slug": "hopscot", "name": "Hopscot", "category": "Desktop app", "language": "Rust", "description": "Rust software KVM for KDE Wayland and Windows with WebRTC.rs DTLS, 6-digit pairing, clipboard sync, and LAN file transfers.", "links": [{"label": "GitHub", "href": "https://github.com/hopscot-app/hopscot"}, {"label": "Live site", "href": "https://hopscot-app.github.io/"}], "features": ["Encrypted WebRTC.rs DTLS input sharing across KDE Wayland and Windows", "6-digit LAN pairing with SHA-256 verification and workspace canvas", "Bidirectional clipboard sync and peer-to-peer LAN file transfers"]}, {"slug": "leprint", "name": "LePrint", "category": "Web app", "language": "JavaScript", "description": "A QR-based print, scan and copy kiosk system with a web interface and a local printer agent.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/LePrint"}, {"label": "Live site", "href": "https://leprint.in/"}], "features": ["QR-based document upload", "Local printer and scanner agent", "Print job status"]}, {"slug": "cyclr", "name": "cyclr", "category": "Browser extension", "language": "JavaScript", "description": "A keyboard-driven tab switcher for Chromium and Firefox, with previews and configurable shortcuts.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/cyclr"}, {"label": "Live site", "href": "https://cyclrr.vercel.app/"}], "features": ["Keyboard tab navigation", "Tab previews", "Configurable shortcuts"]}, {"slug": "socialmesh", "name": "SocialMesh", "category": "Web app", "language": "PHP", "description": "Self-hosted social media scheduling and publishing platform created as a fork of Shoutrrr, with branding, Docker HMR dev, GHCR CI, and nginx deployment.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/socialmesh"}, {"label": "Live site", "href": "https://socialmesh.ocus.qd.je/"}], "features": ["Multi-account publishing, queues, calendars, and team workspaces", "SocialMesh branding, logo/favicon assets, and dashboard polish", "Docker HMR dev, private GHCR CI, and nginx loopback production setup"]}, {"slug": "slotforge", "name": "SlotForge", "category": "Web app", "language": "TypeScript", "description": "An academic timetable app that models scheduling constraints and generates schedules with OR-Tools.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/SlotForge"}, {"label": "Live site", "href": "https://slotforge-main.vercel.app/"}], "features": ["Scheduling constraints", "Schedule generation with OR-Tools", "Conflict inspection and schedule export"]}, {"slug": "erp", "name": "erp", "category": "Web app", "language": "TypeScript", "description": "An unofficial interface for a college student portal, with attendance, results and profile views.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/erp"}, {"label": "Live site", "href": "https://erp-la.vercel.app/"}], "features": ["Attendance views", "Results and profile views", "Unofficial student portal interface"]}, {"slug": "typd", "name": "typd", "category": "Linux utility", "language": "Rust", "description": "A Wayland virtual keyboard with a draggable, resizable interface and on-screen key feedback.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/typd"}], "features": ["On-screen Wayland keyboard", "Draggable and resizable interface", "On-screen key feedback"]}, {"slug": "textfx", "name": "TextFX", "category": "Developer tool", "language": "TypeScript", "description": "An animated SVG text generator with per-line fonts, colors, timing and cursor controls.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/TextFX"}, {"label": "Live site", "href": "https://textfxsvg.vercel.app/"}], "features": ["Per-line fonts and colors", "Typing, deletion and cursor controls", "SVG export"]}, {"slug": "focusd", "name": "focusd", "category": "Linux utility", "language": "Rust", "description": "A Linux window-time tracker with local SQLite storage and support for Hyprland and X11.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/focusd"}], "features": ["Local SQLite window-time records", "CLI reports and export", "Hyprland and X11 support"]}, {"slug": "appimagekit", "name": "AppImageKit", "category": "Linux utility", "language": "Python", "description": "A modern GTK4/Libadwaita AppImage manager for Linux with desktop integration, updates, SHA256 checks, and a CLI.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/appimagekit"}], "features": ["App store-style GTK4/Libadwaita grid with desktop entry editor", "AppImageUpdate (zsync), GitHub Releases, and manual URL updates", "Sandbox detection, backup/export, SHA256 verification, and CLI"]}, {"slug": "windseal-backend", "name": "Windseal Backend", "category": "Backend / ERP", "language": "Python", "description": "ERPNext v16 backend and isolated Tally sync bridge for Windseal Hardware Industries, with versioned APIs, Go sync agent, Docker/n8n stack, and OpenAPI 3.1.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/windseal-backend"}], "features": ["Installable Frappe/ERPNext v16 custom app (windseal_core) and domain model", "Isolated Tally XML adapter with delete-sync reconciliation and Go Windows agent", "Docker Compose, Caddy, n8n automations, OpenAPI 3.1 contract, and unit tests"]}, {"slug": "powermech-solutions", "name": "Powermech Solutions", "category": "Website", "language": "", "description": "Marketing and product catalogue website for Powermech Solutions covering industrial control panels (MCC, PCC, LT boards) and engineering services.", "links": [{"label": "Live site", "href": "https://powermech-solutions.vercel.app/"}], "features": ["Custom product and service dropdown navigation across 25+ pages", "Adapted product catalogue, services, About, Contact, and legal pages", "SEO metadata (robots.txt, sitemap.xml, llms.txt) and Playwright checks"]}, {"slug": "ebin-growth", "name": "Ebin Growth Engine", "category": "Web app", "language": "TypeScript", "description": "Internal sales operations platform for Ebin Tech with business research, eligibility checks, mock-only campaigns, inbound reply handling, CRM, and email studio.", "links": [], "features": ["34-table Drizzle/PostgreSQL schema, Zod contracts, and Argon2id auth", "pg-boss worker queue, campaign lifecycle, and inbound reply/bounce handling", "Minimal CRM threads, plain-text email studio, and encrypted backup tooling"]}, {"slug": "new-music-palace", "name": "New Music Palace", "category": "Website", "language": "", "description": "Next.js website scaffold and Phase 1 catalogue direction for New Music Palace (Secunderabad) covering musical instruments, pro audio, repairs, and rentals.", "links": [{"label": "Live site", "href": "https://new-music-palace.vercel.app/"}], "features": ["34-route Next.js 16 App Router scaffold adapted from Framer", "GSAP scroll/reveal motion, geometric branding, and brochure catalogue layout", "Service/enquiry photography, draft compliance pages, and Playwright tests"]}, {"slug": "sampradaya-events", "name": "Sampradaya Events", "category": "Website", "language": "", "description": "Static website for Sampradaya Events (Hyderabad) featuring hero video, ceremony portals, portfolio gallery, testimonials, and enquiry flows.", "links": [{"label": "Live site", "href": "https://sampradaya-events.vercel.app/"}], "features": ["Widescreen hero video, ceremony portals, and Services scrolling", "Picture-rail portfolio gallery, sticky testimonials carousel, and About story", "Contact sticky hold, SEO metadata, legal pages, and Vercel deployment"]}, {"slug": "malnadu-kitchen", "name": "Malnadu Kitchen", "category": "Website", "language": "TypeScript", "description": "Restaurant website for Malnadu Kitchen (Kompally, Hyderabad) with scroll storytelling, menu tilt animations, testimonials, map footer, and call/WhatsApp handoff.", "links": [{"label": "Live site", "href": "https://malnadu-kitchen-site.vercel.app/"}], "features": ["Scrolling arc food hero, zoom parallax, and pattern marquee", "6-degree menu tilt entrance, scroll storytelling, and testimonials", "Beam footer with location map and call/WhatsApp reservation handoff"]}, {"slug": "kitchen-bots", "name": "Kitchen Bots", "category": "Web app", "language": "TypeScript", "description": "Storefront and B2B platform for commercial BBQ grills and outdoor cooking systems, built on a Turborepo monorepo with Next.js, Payload CMS, and Cloudflare.", "links": [{"label": "GitHub", "href": "https://github.com/kitchen-bots/kitchen-bots"}, {"label": "Live site", "href": "https://kitchen-bots.vercel.app/"}], "features": ["Turborepo pnpm monorepo unifying storefront and operations admin", "Next.js 15, React 19, Payload CMS 3, and Supabase PostgreSQL", "Cloudflare Workers edge router and R2 asset storage"]}, {"slug": "gild", "name": "GILD (Great Indian Legal Diaries)", "category": "Website", "language": "TypeScript", "description": "Editorial podcast website for Great Indian Legal Diaries featuring a cursor-driven owl hero, scroll-video chapters, episode carousel, and guest modal.", "links": [{"label": "Live demo", "href": "https://gild-two.vercel.app/"}], "features": ["Dynamic Notch navbar and cursor-controlled owl gaze hero video poses", "Scroll-driven video chapters with dome-arch unwrap transitions and Lenis", "Kinetic typography manifesto, squeeze episode carousel, and guest modal"]}, {"slug": "fresh360", "name": "Fresh 360", "category": "Website", "language": "", "description": "Website for Fresh 360, a Hyderabad drinks company I'm a business partner in. Three brands: Juicera, Fruizy and Fizzo.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/fresh360"}, {"label": "Live site", "href": "https://fresh360.vercel.app/"}], "features": []}, {"slug": "omrealtor", "name": "omrealtor", "category": "Website", "language": "", "description": "A static website concept for a property advisory firm, with area guides, service pages and contact information.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/omrealtor"}], "features": []}];
+  const STACK = [{"name": "Arch Linux", "icon": "./assets/images/stack/archlinux.svg", "url": "https://archlinux.org/", "mono": false}, {"name": "Hyprland", "icon": "./assets/images/stack/hyprland.svg", "url": "https://hyprland.org/", "mono": false}, {"name": "TypeScript", "icon": "./assets/images/stack/typescript.svg", "url": "https://www.typescriptlang.org/", "mono": false}, {"name": "React", "icon": "./assets/images/stack/react.svg", "url": "https://react.dev/", "mono": false}, {"name": "Next.js", "icon": "./assets/images/stack/nextdotjs.svg", "url": "https://nextjs.org/", "mono": true}, {"name": "Node.js", "icon": "./assets/images/stack/nodedotjs.svg", "url": "https://nodejs.org/", "mono": false}, {"name": "Rust", "icon": "./assets/images/stack/rust.svg", "url": "https://www.rust-lang.org/", "mono": true}, {"name": "Python", "icon": "./assets/images/stack/python.svg", "url": "https://www.python.org/", "mono": false}, {"name": "PostgreSQL", "icon": "./assets/images/stack/postgresql.svg", "url": "https://www.postgresql.org/", "mono": false}, {"name": "Docker", "icon": "./assets/images/stack/docker.svg", "url": "https://www.docker.com/", "mono": false}];
+  const SOCIALS = [{"label": "GitHub", "handle": "github.com/revanthlol", "url": "https://github.com/revanthlol", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#181717\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>GitHub</title><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>"}, {"label": "X", "handle": "@revanthlol", "url": "https://x.com/revanthlol", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#000000\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>X</title><path d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg>"}, {"label": "Instagram", "handle": "@revanthloll", "url": "https://www.instagram.com/revanthloll/", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#FF0069\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Instagram</title><path d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg>"}, {"label": "Reddit", "handle": "u/ocusii", "url": "https://www.reddit.com/user/ocusii", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#FF4500\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Reddit</title><path d=\"M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z\"/></svg>"}, {"label": "Pinterest", "handle": "ocuslol", "url": "https://in.pinterest.com/ocuslol/", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#BD081C\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Pinterest</title><path d=\"M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z\"/></svg>"}, {"label": "Discord", "handle": "ocusi", "url": "https://discord.com/users/1400787457221595230", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#5865F2\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Discord</title><path d=\"M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z\"/></svg>"}];
+  const TOP5 = ALL_PROJECTS.slice(0, 5);
+  const ARROW_SVG = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
+  const IMG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>';
+  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const asset = p => BASE + "/" + p.replace(/^\.\//, "");
+
+  function replaceMedia() {
+    document.querySelectorAll("img").forEach(img => {
+      const src = img.getAttribute("src") || "";
+      if (src.includes("8AeDJFKX1Iml5QJEzcxAQhjWZ0Y") || src.includes("revanth-avatar.svg")) {
+        img.src = asset("assets/images/revanth-pfp.jpg");
+        img.removeAttribute("srcset");
+        img.alt = "Revanth Roshan";
+        img.style.objectFit = "cover";
+        img.style.objectPosition = "center 70%";
+      }
+      if (src.includes("hZrqb0jbMQyfEyT0yeg4McK6o")) {
+        img.src = asset("assets/images/exp-ebin.svg");
+        img.removeAttribute("srcset");
+        img.alt = "Ebin Tech";
+      }
+      if (src.includes("gvaQxMIwefAxLCX0eZZurVgVLGw")) {
+        img.src = asset("assets/images/exp-oss.svg");
+        img.removeAttribute("srcset");
+        img.alt = "Independent & Client Builds";
+      }
+      if (src.includes("CO5W5nDSY9H4SrblzONH")) {
+        img.src = asset("assets/images/exp-fresh360.svg");
+        img.removeAttribute("srcset");
+        img.alt = "Fresh 360";
+      }
+    });
+
+    document.querySelectorAll('[data-framer-name="Row/Company"] img').forEach(img => {
+      if (!img.dataset.revCo) {
+        img.dataset.revCo = "1";
+        img.src = asset("assets/images/exp-fresh360.svg");
+        img.removeAttribute("srcset");
+        img.alt = "Fresh 360";
+      }
+    });
+
+    document.querySelectorAll('[data-framer-name="wrapper-up"]').forEach(row => {
+      const txt = row.textContent || "";
+      const im = row.querySelector("img");
+      if (!im) return;
+      if (txt.includes("Intern") && txt.includes("Sep") && !(im.getAttribute("src") || "").includes("exp-ebin.svg")) {
+        im.src = asset("assets/images/exp-ebin.svg");
+        im.removeAttribute("srcset");
+        im.alt = "Ebin Tech";
+      } else if (txt.includes("Business Partner") && !(im.getAttribute("src") || "").includes("exp-fresh360.svg")) {
+        im.src = asset("assets/images/exp-fresh360.svg");
+        im.removeAttribute("srcset");
+        im.alt = "Fresh 360";
+      }
+    });
+  }
+
+  function patchLinksAndCopy() {
+    document.querySelectorAll('#__framer-badge-container, [data-framer-name="Get Template (Remove)"], [data-framer-name="Designed by Pratham"], [data-framer-name="Built in Framer"]').forEach(el => {
+      el.classList.add("rev-hidden");
+    });
+
+    document.querySelectorAll("a[href]").forEach(a => {
+      const href = a.getAttribute("href") || "";
+      if (href.includes("framer.link") || href === "https://www.framer.com/" || href.includes("cal.com") || href.includes("linkedin.com")) {
+        a.setAttribute("href", "#");
+        a.removeAttribute("target");
+      }
+      if (href.includes("hello@alexmorgan")) a.setAttribute("href", "mailto:personallyrevanth@gmail.com");
+      if (href.includes("alexmorgan.co")) a.setAttribute("href", "https://revanthlol.github.io");
+      if (PAGE !== "home" && (href === "#awards-3" || href === "#contact")) {
+        a.setAttribute("href", BASE + "/index.html#awards-3");
+      }
+    });
+
+    document.querySelectorAll("form").forEach(form => {
+      if (form.dataset.revDummy) return;
+      form.dataset.revDummy = "1";
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const btn = form.querySelector("button, [type='submit']");
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = "Use email link below";
+          setTimeout(() => { btn.textContent = orig; }, 2400);
+        }
+      });
+    });
+
+    const metricMap = {
+      "Metric/Years": ["20", "Projects"],
+      "Metric/Projects": ["OSS", "Builds"],
+      "Metric/Clients": ["IN", "Base"],
+    };
+    Object.entries(metricMap).forEach(([name, [val, lbl]]) => {
+      const box = document.querySelector(`[data-framer-name="${name}"]`);
+      if (!box) return;
+      const v = box.querySelector('[data-framer-name="Metric/Value"] p, [data-framer-name="Metric/Value"] span');
+      const l = box.querySelector('[data-framer-name="Metric/Label"] p, [data-framer-name="Metric/Label"] span');
+      if (v) v.textContent = val;
+      if (l) l.textContent = lbl;
+    });
+
+    const curRow = document.querySelector('[data-framer-name="Row/Currently"]');
+    if (curRow) {
+      const lbl = curRow.querySelector('[data-framer-name="Row/Label"] p, [data-framer-name="Row/Label"] span');
+      const co = curRow.querySelector('[data-framer-name="Company/Name"] p, [data-framer-name="Company/Name"] span');
+      if (lbl) lbl.textContent = "Currently at";
+      if (co) { co.textContent = "Fresh 360"; co.style.whiteSpace = "nowrap"; }
+    }
+
+    document.querySelectorAll('[data-framer-name="wrapper-up"]').forEach(row => {
+      const txt = row.textContent || "";
+      if (txt.includes("Intern") && txt.includes("Sep")) {
+        row.querySelectorAll("p, span, h3").forEach(el => {
+          if (el.children.length === 0 && el.textContent.trim() === "Fresh 360") el.textContent = "Ebin Tech";
+        });
+      }
+      if (txt.includes("Business Partner")) {
+        row.querySelectorAll("p, span, h3").forEach(el => {
+          if (el.children.length === 0 && el.textContent.trim() === "Ebin Tech") el.textContent = "Fresh 360";
+        });
+      }
+    });
+
+    document.querySelectorAll("p, span, a, h1, h2, h3").forEach(el => {
+      if (el.children.length > 0) return;
+      const t = (el.textContent || "").trim();
+      if (t.includes("MonoCV 2026")) el.textContent = "© Revanth Roshan 2027. All rights reserved";
+      if (t === "hello@alexmorgan.co") el.textContent = "personallyrevanth@gmail.com";
+      if (t === "Type tester") el.textContent = "Hopscot";
+      if (t === "Berlin") el.textContent = "Hyderabad";
+      if (t === "English, German") el.textContent = "English";
+    });
+  }
+
+  function mountTechStackKeycaps() {
+    if (PAGE !== "home" || document.getElementById("rev-monocv-stack")) return;
+    const toolsGrid = document.querySelector('[data-framer-name="Tools"]');
+    if (!toolsGrid) return;
+    const grid = document.createElement("div");
+    grid.id = "rev-monocv-stack";
+    grid.className = "rev-tk-grid";
+    grid.setAttribute("aria-label", "Tech stack");
+    grid.innerHTML = STACK.map(s => (
+      `<a class="rev-tk-key" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}">` +
+        `<img src="${esc(asset(s.icon))}" alt="${esc(s.name)}" class="${s.mono ? "rev-tk-mono" : ""}" loading="lazy">` +
+        `<span class="rev-tk-tip">${esc(s.name)}</span>` +
+      `</a>`
+    )).join("");
+    toolsGrid.style.display = "none";
+    toolsGrid.parentNode.insertBefore(grid, toolsGrid.nextSibling);
+  }
+
+  function mountRealLinks() {
+    if (PAGE !== "home" || document.getElementById("rev-monocv-links")) return;
+    const host = document.querySelector('[data-framer-name="Links/Container"]');
+    if (!host) return;
+    const grid = document.createElement("div");
+    grid.id = "rev-monocv-links";
+    grid.className = "rev-links-grid";
+    grid.setAttribute("aria-label", "Social links");
+    grid.innerHTML = SOCIALS.map(s => (
+      `<a class="rev-lk-btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">` +
+        `<span class="rev-lk-left">` +
+          `<span class="rev-lk-icon">${s.svg}</span>` +
+          `<span><div class="rev-lk-name">${esc(s.label)}</div><div class="rev-lk-handle">${esc(s.handle)}</div></span>` +
+        `</span>` +
+        `<span class="rev-lk-arrow" aria-hidden="true">↗</span>` +
+      `</a>`
+    )).join("");
+    host.style.display = "none";
+    host.parentNode.insertBefore(grid, host.nextSibling);
+  }
+
+  function initSelectedWorkScroll(root, opts) {
+    const lo = opts.minScale ?? 0.4;
+    const zoomAmount = opts.zoom ?? 0.25;
+    const fill = (opts.fillAt ?? 30) / 100;
+    const soft = opts.smoothness ?? 0.5;
+    const shrinkOnExit = opts.shrinkOnExit !== false;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rows = Array.from(root.querySelectorAll(".sws-row"));
+    const frames = rows.map(r => r.querySelector(".sws-frame"));
+    const pics = rows.map(r => r.querySelector(".sws-img"));
+    const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const smooth = v => v * v * (3 - 2 * v);
+    const draw = (i, s, min) => {
+      if (frames[i]) frames[i].style.transform = `scale(${s.toFixed(4)})`;
+      if (pics[i]) pics[i].style.transform = `scale(${(1 + zoomAmount * (min < 1 ? clamp01((1 - s) / (1 - min)) : 0)).toFixed(4)})`;
+    };
+    if (reduce) {
+      rows.forEach((_, i) => draw(i, 1, 1));
+      return;
+    }
+    const current = rows.map(() => lo);
+    const rate = 34 - soft * 28;
+    let raf = 0, last = 0;
+    const minNow = () => (root.clientWidth < 560 ? Math.max(lo, 0.62) : lo);
+    const targets = () => {
+      const h = window.innerHeight || 1;
+      const min = minNow();
+      return rows.map(row => {
+        const box = row.getBoundingClientRect();
+        const top = box.top;
+        const tall = box.height || 1;
+        const fullAt = Math.max(0, Math.min(h * fill, h - tall));
+        const grow = smooth(clamp01((h - top) / Math.max(1, h - fullAt)));
+        const leave = shrinkOnExit ? smooth(clamp01((-tall * 0.08 - top) / (tall * 0.85))) : 0;
+        return min + (1 - min) * grow * (1 - leave);
+      });
+    };
+    const tick = now => {
+      raf = 0;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
+      last = now;
+      const goal = targets();
+      const min = minNow();
+      const k = 1 - Math.exp(-dt * rate);
+      let moving = false;
+      goal.forEach((g, i) => {
+        const next = current[i] + (g - current[i]) * k;
+        current[i] = Math.abs(g - next) < 0.0006 ? g : next;
+        if (current[i] !== g) moving = true;
+        draw(i, current[i], min);
+      });
+      if (moving) raf = requestAnimationFrame(tick);
+      else last = 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    rows.forEach((_, i) => draw(i, current[i], minNow()));
+    kick();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick, { passive: true });
+    new ResizeObserver(kick).observe(root);
+
+    root.setAttribute("data-ready", "");
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.setAttribute("data-in", "");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.08 });
+    rows.forEach(r => {
+      r.addEventListener("focusin", () => r.setAttribute("data-in", ""));
+      io.observe(r);
+    });
+  }
+
+  function swsMarkup(list, headingHtml, ctaHtml, id) {
+    return (
+      `<section id="${id}" class="sws" aria-labelledby="${id}-h">` +
+        `<div class="sws-head">` +
+          `<h2 class="sws-heading" id="${id}-h">${headingHtml}</h2>` +
+          ctaHtml +
+        `</div>` +
+        `<ol class="sws-list">` +
+        list.map((p, i) => (
+          `<li class="sws-row">` +
+            `<div class="sws-copy">` +
+              `<div class="sws-top sws-fade"><span class="sws-index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="sws-year">${esc(p.language)}</span></div>` +
+              `<h3 class="sws-title"><a class="sws-link" href="${esc(BASE + "/projects/" + p.slug + ".html")}"><span class="sws-line"><span>${esc(p.name)}</span></span></a></h3>` +
+              `<p class="sws-role sws-fade">${esc(p.category)}</p>` +
+              `<div class="sws-foot sws-fade">` +
+                `<p class="sws-desc">${esc(p.description)}</p>` +
+                `<span class="sws-go" aria-hidden="true">View project ${ARROW_SVG}</span>` +
+              `</div>` +
+            `</div>` +
+            `<div class="sws-media"><div class="sws-frame" style="transform:scale(0.4)"><div class="sws-zoom">` +
+              `<img class="sws-img" src="${esc(asset("assets/projects/" + p.slug + ".webp"))}" alt="${esc(p.name)}" loading="lazy" decoding="async" style="transform:scale(1.25)">` +
+            `</div></div></div>` +
+          `</li>`
+        )).join("") +
+        `</ol>` +
+      `</section>`
+    );
+  }
+
+  function mountSelectedWorkTop5() {
+    if (PAGE !== "home" || document.getElementById("rev-monocv-sws")) return;
+    const oldLink = document.querySelector('a[href*="projects/slate"], a[href*="projects/antimetal"], a[href*="projects/bankly"], a[href*="projects/bentofy"]');
+    if (!oldLink) return;
+    let host = oldLink.parentElement;
+    while (host && host !== document.body) {
+      if (host.querySelectorAll('a[href*="projects/"]').length >= 4) break;
+      host = host.parentElement;
+    }
+    if (!host || host === document.body) return;
+
+    const wrap = document.createElement("div");
+    wrap.innerHTML = swsMarkup(
+      TOP5,
+      `<span class="sws-hl">Selected</span><span class="sws-hl">work<span class="sws-count">(${String(ALL_PROJECTS.length).padStart(2, "0")})</span></span>`,
+      `<a class="sws-cta" href="${esc(BASE + "/projects.html")}">All projects ${ARROW_SVG}</a>`,
+      "rev-monocv-sws"
+    );
+    const section = wrap.firstElementChild;
+    host.style.display = "none";
+    host.parentNode.insertBefore(section, host.nextSibling);
+    initSelectedWorkScroll(section, { minScale: 0.4, fillAt: 30, smoothness: 0.1, zoom: 0.25, shrinkOnExit: true });
+  }
+
+  function mountSubpageInRealShell() {
+    if (PAGE === "home" || document.getElementById("rev-monocv-page")) return;
+    const container = document.querySelector('[data-framer-name="container-body"]');
+    if (!container) return;
+
+    const page = document.createElement("div");
+    page.id = "rev-monocv-page";
+    const back = `<a class="mcv-back" href="${esc(BASE + "/index.html")}">← Back to home</a>`;
+
+    if (PAGE === "projects") {
+      page.innerHTML = back + swsMarkup(
+        ALL_PROJECTS,
+        `<span class="sws-hl">All</span><span class="sws-hl">projects<span class="sws-count">(${String(ALL_PROJECTS.length).padStart(2, "0")})</span></span>`,
+        "",
+        "rev-monocv-all"
+      );
+      container.appendChild(page);
+      initSelectedWorkScroll(document.getElementById("rev-monocv-all"), { minScale: 0.4, fillAt: 30, smoothness: 0.1, zoom: 0.25, shrinkOnExit: true });
+      return;
+    }
+
+    if (PAGE === "detail") {
+      const idx = ALL_PROJECTS.findIndex(p => p.slug === SLUG);
+      const p = ALL_PROJECTS[idx >= 0 ? idx : 0];
+      const nxt = ALL_PROJECTS[((idx >= 0 ? idx : 0) + 1) % ALL_PROJECTS.length];
+      const prv = ALL_PROJECTS[((idx >= 0 ? idx : 0) - 1 + ALL_PROJECTS.length) % ALL_PROJECTS.length];
+      const liveLink = (p.links.find(l => /live|site/i.test(l.label)) || {}).href || "";
+      const ghLink = (p.links.find(l => /github/i.test(l.label)) || {}).href || "";
+      const actions =
+        (liveLink ? `<a class="mcv-btn primary" href="${esc(liveLink)}" target="_blank" rel="noopener noreferrer">View live ↗</a>` : "") +
+        (ghLink ? `<a class="mcv-btn" href="${esc(ghLink)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : "");
+
+      if (p.slug === "hopscot") {
+        const feats = p.features.map(f => `<li>${esc(f)}</li>`).join("");
+        const slots = [1, 2, 3, 4].map(n => `<div class="mcv-slot">${IMG_ICON}<span>Gallery 0${n} — placeholder</span></div>`).join("");
+        page.innerHTML =
+          back +
+          `<header class="mcv-detail-head">` +
+            `<div class="mcv-title-row"><h1 class="mcv-detail-title">Hopscot</h1><div class="mcv-actions">${actions}</div></div>` +
+            `<p class="mcv-tagline">Cross-platform software KVM for KDE Plasma (Wayland) and Windows with encrypted input, shared clipboard, and LAN file transfers.</p>` +
+          `</header>` +
+          `<div class="mcv-cover"><img src="${esc(asset("assets/projects/hopscot.webp"))}" alt="Hopscot UI screenshot"></div>` +
+          `<dl class="mcv-meta">` +
+            `<div><dt>Year</dt><dd>2026</dd></div>` +
+            `<div><dt>Role</dt><dd>Creator &amp; Systems Dev</dd></div>` +
+            `<div><dt>Client</dt><dd>Open source</dd></div>` +
+            `<div><dt>Tools</dt><dd>Rust, WebRTC.rs, egui, libei</dd></div>` +
+          `</dl>` +
+          `<section class="mcv-section"><span class="mcv-pill">Story</span>` +
+            `<div class="mcv-card">` +
+              `<div class="mcv-story-part"><h3>The brief</h3><p>Working across a KDE Plasma Wayland desktop and a Windows machine usually means juggling two sets of peripherals or trusting a cloud relay. Hopscot brings them together as one keyboard and mouse directly over the local network.</p></div>` +
+              `<div class="mcv-div"></div>` +
+              `<div class="mcv-story-part"><h3>The approach</h3><p>Built as a modular Rust workspace pairing a background daemon and CLI with a native monochrome egui/eframe desktop UI. Input flows over WebRTC.rs DTLS on UDP with pinned SHA-256 certificate fingerprints, using libei / InputCapture portal v2 on Wayland and low-level hooks / SendInput on Windows. Screen arrangement syncs across workspace members with expiring 6-digit pairing codes.</p></div>` +
+              `<div class="mcv-div"></div>` +
+              `<div class="mcv-story-part"><h3>Outcome</h3><p>Shipped standalone installers for Windows x64 and Linux x64/ARM64 with SHA-256 verification, DNS-SD reconnection over Wi-Fi or direct Ethernet, opt-in 64 KiB clipboard sync, and explicit offer/accept TLS file transfers.</p><ul class="mcv-list">${feats}</ul></div>` +
+            `</div>` +
+          `</section>` +
+          `<section class="mcv-kpis">` +
+            `<div class="mcv-kpi"><span class="mcv-kpi-val">DTLS</span><span class="mcv-kpi-lbl">Encrypted P2P input over UDP</span></div>` +
+            `<div class="mcv-kpi"><span class="mcv-kpi-val">6-digit</span><span class="mcv-kpi-lbl">SHA-256 pinned LAN pairing</span></div>` +
+            `<div class="mcv-kpi"><span class="mcv-kpi-val">2 OS</span><span class="mcv-kpi-lbl">KDE Wayland &amp; Windows</span></div>` +
+          `</section>` +
+          `<section class="mcv-section"><span class="mcv-pill">Gallery</span><div class="mcv-gallery">${slots}</div></section>` +
+          `<section class="mcv-section"><span class="mcv-pill">Next Project</span>` +
+            `<a class="mcv-next" href="${esc(BASE + "/projects/" + nxt.slug + ".html")}">` +
+              `<div><div class="mcv-next-lbl">Up next · ${esc(nxt.category)}</div><h2 class="mcv-next-title">${esc(nxt.name)}</h2><p class="mcv-next-desc">${esc(nxt.description)}</p></div>` +
+              `<div class="mcv-next-thumb"><img src="${esc(asset("assets/projects/" + nxt.slug + ".webp"))}" alt="${esc(nxt.name)}"></div>` +
+            `</a>` +
+          `</section>`;
+      } else {
+        const feats = p.features.length
+          ? `<section class="mcv-section"><span class="mcv-pill">Highlights</span><div class="mcv-card"><div class="mcv-story-part"><ul class="mcv-list" style="margin-top:0">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></div></section>`
+          : "";
+        page.innerHTML =
+          back +
+          `<header class="mcv-detail-head">` +
+            `<div class="mcv-title-row"><h1 class="mcv-detail-title">${esc(p.name)}</h1><div class="mcv-actions">${actions}</div></div>` +
+            `<p class="mcv-tagline">${esc(p.description)}</p>` +
+          `</header>` +
+          `<div class="mcv-cover"><img src="${esc(asset("assets/projects/" + p.slug + ".webp"))}" alt="${esc(p.name)} screenshot"></div>` +
+          `<dl class="mcv-meta">` +
+            `<div><dt>Category</dt><dd>${esc(p.category)}</dd></div>` +
+            `<div><dt>Language</dt><dd>${esc(p.language || "Web")}</dd></div>` +
+            `<div><dt>Index</dt><dd>${String((idx >= 0 ? idx : 0) + 1).padStart(2, "0")} / ${String(ALL_PROJECTS.length).padStart(2, "0")}</dd></div>` +
+            `<div><dt>Status</dt><dd>Shipped</dd></div>` +
+          `</dl>` +
+          feats +
+          `<nav class="mcv-pager" aria-label="Project navigation">` +
+            `<a href="${esc(BASE + "/projects/" + prv.slug + ".html")}"><span>← Previous</span><strong>${esc(prv.name)}</strong></a>` +
+            `<a href="${esc(BASE + "/projects/" + nxt.slug + ".html")}"><span>Next →</span><strong>${esc(nxt.name)}</strong></a>` +
+          `</nav>`;
+      }
+      container.appendChild(page);
+    }
+  }
+
+  function applySavedThemeEarly() {
+    let saved = null;
+    try { saved = localStorage.getItem("monocv:theme"); } catch (e) {}
+    if (saved !== "light" && saved !== "dark") return saved;
+    if (document.body.getAttribute("data-framer-theme") === saved) return saved;
+    const map = { light: {}, dark: {} };
+    const grab = (rule, bucket) => {
+      const st = rule.style;
+      if (!st) return;
+      for (let i = 0; i < st.length; i++) {
+        const k = st[i];
+        if (k.startsWith("--token-")) bucket[k] = st.getPropertyValue(k);
+      }
+    };
+    const walk = (rules, inDarkMedia) => {
+      for (let i = 0; i < rules.length; i++) {
+        const r = rules[i];
+        if (r.cssRules && (r.media || r.conditionText)) {
+          const cond = r.conditionText || (r.media ? r.media.mediaText : "");
+          walk(r.cssRules, inDarkMedia || /prefers-color-scheme:\s*dark/.test(cond));
+        } else if (r.selectorText) {
+          const sel = r.selectorText;
+          const selDark = /data-framer-theme=["']?dark/.test(sel);
+          const selLight = /data-framer-theme=["']?light/.test(sel);
+          if (inDarkMedia || selDark) grab(r, map.dark);
+          else if (selLight || /body|:root|html/.test(sel)) grab(r, map.light);
+        }
+      }
+    };
+    for (const sheet of Array.from(document.styleSheets)) {
+      try { if (sheet.cssRules) walk(sheet.cssRules, false); } catch (e) {}
+    }
+    const chosen = map[saved];
+    const allKeys = new Set([...Object.keys(map.light), ...Object.keys(map.dark)]);
+    allKeys.forEach(k => { if (chosen[k]) document.body.style.setProperty(k, chosen[k]); });
+    document.body.setAttribute("data-framer-theme", saved);
+    document.documentElement.style.setProperty("color-scheme", saved);
+    document.documentElement.setAttribute("data-mcv-theme", saved);
+    return saved;
+  }
+
+  // Run one tight rAF-friendly check: reveal strictly once #main + active page + saved theme are all ready
+  function isPageMounted() {
+    if (!document.getElementById("main")) return false;
+    if (!document.querySelector('[data-framer-name="container-wrapper"]')) return false;
+    let saved = null;
+    try { saved = localStorage.getItem("monocv:theme"); } catch (e) {}
+    if ((saved === "light" || saved === "dark") && document.body.getAttribute("data-framer-theme") !== saved) {
+      return false;
+    }
+    if (PAGE === "home") {
+      return !!(
+        document.getElementById("rev-monocv-stack") &&
+        document.getElementById("rev-monocv-sws") &&
+        document.getElementById("rev-monocv-links")
+      );
+    }
+    return !!document.getElementById("rev-monocv-page");
+  }
+
+  const LOADER_START = performance.now();
+  let loaderHidden = false;
+
+  function ensureLoader() {
+    let el = document.getElementById("mcv-loader");
+    if (!el && document.body) {
+      el = document.createElement("div");
+      el.id = "mcv-loader";
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<div class="mcv-ld-inner"><span class="mcv-ld-name">Revanth Roshan</span><span class="mcv-ld-track"><span class="mcv-ld-bar"></span></span></div>';
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  function hideLoader() {
+    if (loaderHidden) return;
+    loaderHidden = true;
+    document.documentElement.classList.add("mcv-ready");
+    const el = document.getElementById("mcv-loader");
+    if (!el) return;
+    el.classList.add("mcv-ld-done");
+    setTimeout(() => {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 450);
+  }
+
+  function revealWhenReady() {
+    if (loaderHidden) return;
+    if (!isPageMounted()) return;
+    if (document.readyState !== "complete") return;
+    // Wait a tiny beat so Framer hydration, fonts & EdgeRulers finish settling underneath
+    const elapsed = performance.now() - LOADER_START;
+    const wait = Math.max(0, 520 - elapsed);
+    setTimeout(() => {
+      if (loaderHidden) return;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(hideLoader);
+      });
+    }, wait);
+  }
+
+  function bindPageTransitions() {
+    if (window.__mcvTransitionsBound) return;
+    window.__mcvTransitionsBound = true;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.addEventListener("pageshow", ev => {
+      document.documentElement.classList.remove("mcv-leaving");
+      if (ev.persisted) {
+        loaderHidden = true;
+        document.documentElement.classList.add("mcv-ready");
+        const el = document.getElementById("mcv-loader");
+        if (el) el.classList.add("mcv-ld-done");
+      }
+    });
+    window.addEventListener("load", () => {
+      run();
+    }, { once: true });
+    document.addEventListener("click", ev => {
+      if (reduce || ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      const a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      const target = a.getAttribute("target");
+      if (target && target !== "_self") return;
+      const href = a.getAttribute("href") || "";
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
+      let url;
+      try { url = new URL(href, window.location.href); } catch (e) { return; }
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+      ev.preventDefault();
+      const el = ensureLoader();
+      if (el) {
+        el.classList.remove("mcv-ld-done");
+        void el.offsetWidth;
+        el.classList.add("mcv-ld-enter");
+      }
+      document.documentElement.classList.add("mcv-leaving");
+      setTimeout(() => { window.location.href = url.href; }, 190);
+    });
+  }
+
+  let observer = null;
+  let settled = false;
+  let lastRun = 0;
+
+  function run() {
+    applySavedThemeEarly();
+    replaceMedia();
+    patchLinksAndCopy();
+    mountTechStackKeycaps();
+    mountSelectedWorkTop5();
+    mountRealLinks();
+    mountSubpageInRealShell();
+    revealWhenReady();
+    if (!settled && isPageMounted()) {
+      const now = Date.now();
+      if (!lastRun) lastRun = now;
+      if (now - lastRun > 1500 && observer) {
+        observer.disconnect();
+        observer = null;
+        settled = true;
+      }
+    }
+  }
+
+  bindPageTransitions();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+
+  let timer = 0;
+  observer = new MutationObserver(() => {
+    if (settled) return;
+    clearTimeout(timer);
+    timer = setTimeout(run, 60);
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(run, 300);
+  setTimeout(run, 900);
+  setTimeout(() => {
+    run();
+    hideLoader();
+    if (observer && isPageMounted()) {
+      observer.disconnect();
+      observer = null;
+      settled = true;
+    }
+  }, 2400);
+})();
