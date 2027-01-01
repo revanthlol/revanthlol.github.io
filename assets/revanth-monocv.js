@@ -181,86 +181,10 @@
     host.parentNode.insertBefore(grid, host.nextSibling);
   }
 
-  function initSelectedWorkScroll(root, opts) {
-    const lo = opts.minScale ?? 0.4;
-    const zoomAmount = opts.zoom ?? 0.25;
-    const fill = (opts.fillAt ?? 30) / 100;
-    const soft = opts.smoothness ?? 0.5;
-    const shrinkOnExit = opts.shrinkOnExit !== false;
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function initSelectedWorkScroll(root) {
     const rows = Array.from(root.querySelectorAll(".sws-row"));
-    const frames = rows.map(r => r.querySelector(".sws-frame"));
-    const pics = rows.map(r => r.querySelector(".sws-img"));
-    const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
-    const smooth = v => v * v * (3 - 2 * v);
-    const draw = (i, s) => {
-      if (frames[i]) frames[i].style.transform = `scale(${s.toFixed(3)})`;
-    };
-    if (reduce) {
-      rows.forEach((_, i) => draw(i, 1, 1));
-      return;
-    }
-
-    // Cache row vertical geometry once (re-measured only on resize/image load) —
-    // ZERO getBoundingClientRect() layout thrashing during scroll!
-    let cachedTops = [];
-    let cachedHeights = [];
-    let rootW = root.clientWidth;
-    const measure = () => {
-      const sy = window.scrollY || 0;
-      rootW = root.clientWidth;
-      cachedTops = rows.map(r => r.getBoundingClientRect().top + sy);
-      cachedHeights = rows.map(r => r.offsetHeight || 1);
-    };
-
-    const current = rows.map(() => -1);
-    const active = rows.map(() => false);
-    let raf = 0;
-    const minNow = () => (rootW < 560 ? Math.max(lo, 0.62) : lo);
-
-    const paintFrame = () => {
-      raf = 0;
-      const sy = window.scrollY || 0;
-      const h = window.innerHeight || 1;
-      const min = minNow();
-      for (let i = 0; i < rows.length; i++) {
-        const top = cachedTops[i] - sy;
-        const tall = cachedHeights[i];
-        const inRange = top <= h + 40 && top >= -tall - 40;
-        if (inRange !== active[i]) {
-          active[i] = inRange;
-          rows[i].classList.toggle("is-active", inRange);
-        }
-        // Only animate rows in/near the viewport; park offscreen cards cleanly with zero GPU layer cost
-        if (!inRange) {
-          const edge = top > h ? min : lo;
-          if (Math.abs(current[i] - edge) > 0.005) {
-            current[i] = edge;
-            draw(i, edge);
-          }
-          continue;
-        }
-        const fullAt = Math.max(0, Math.min(h * fill, h - tall));
-        const grow = smooth(clamp01((h - top) / Math.max(1, h - fullAt)));
-        const leave = shrinkOnExit ? smooth(clamp01((-tall * 0.08 - top) / (tall * 0.85))) : 0;
-        const s = min + (1 - min) * grow * (1 - leave);
-        if (Math.abs(current[i] - s) > 0.0015) {
-          current[i] = s;
-          draw(i, s);
-        }
-      }
-    };
-
-    const kick = () => { if (!raf) raf = requestAnimationFrame(paintFrame); };
-    const remeasureAndKick = () => { measure(); kick(); };
-
-    measure();
-    paintFrame();
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", remeasureAndKick, { passive: true });
-    window.addEventListener("load", remeasureAndKick, { once: true });
-    new ResizeObserver(remeasureAndKick).observe(root);
-
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
     root.setAttribute("data-ready", "");
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -294,7 +218,7 @@
                 `<span class="sws-go" aria-hidden="true">View project ${ARROW_SVG}</span>` +
               `</div>` +
             `</div>` +
-            `<div class="sws-media"><div class="sws-frame" style="transform:scale(0.4)"><div class="sws-zoom">` +
+            `<div class="sws-media"><div class="sws-frame"><div class="sws-zoom">` +
               `<img class="sws-img" src="${esc(asset("assets/projects/" + p.slug + ".webp"))}" alt="${esc(p.name)}" loading="eager" decoding="async">` +
             `</div></div></div>` +
           `</li>`
