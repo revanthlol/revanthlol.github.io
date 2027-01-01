@@ -183,8 +183,66 @@
 
   function initSelectedWorkScroll(root) {
     const rows = Array.from(root.querySelectorAll(".sws-row"));
+    const frames = rows.map(r => r.querySelector(".sws-frame"));
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce) {
+      frames.forEach(f => { if (f) { f.style.transform = ""; f.style.opacity = ""; } });
+      return;
+    }
+
+    // Centered, silky 60fps scroll-driven card scale (0.84 -> 1.0) on full-width stacked images.
+    // Caches row tops once (zero getBoundingClientRect() layout thrashing while scrolling)
+    // and only promotes will-change on the 2-3 cards currently inside the viewport.
+    const lo = 0.84;
+    const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const ease = v => 1 - Math.pow(1 - v, 3);
+    let tops = [], heights = [];
+    const measure = () => {
+      const sy = window.scrollY || 0;
+      tops = rows.map(r => r.getBoundingClientRect().top + sy);
+      heights = rows.map(r => r.offsetHeight || 1);
+    };
+    const active = rows.map(() => false);
+    const lastS = rows.map(() => -1);
+    let raf = 0;
+
+    const paint = () => {
+      raf = 0;
+      const sy = window.scrollY || 0;
+      const vh = window.innerHeight || 1;
+      for (let i = 0; i < rows.length; i++) {
+        const top = tops[i] - sy;
+        const h = heights[i];
+        const inView = top <= vh + 80 && top >= -h - 80;
+        if (inView !== active[i]) {
+          active[i] = inView;
+          rows[i].classList.toggle("is-active", inView);
+        }
+        if (!inView) continue;
+        // Grow from 0.84 -> 1.0 as card enters from bottom up toward center of viewport
+        const p = ease(clamp01((vh - top) / (vh * 0.72)));
+        const s = lo + (1 - lo) * p;
+        const op = 0.65 + 0.35 * p;
+        if (Math.abs(lastS[i] - s) > 0.002) {
+          lastS[i] = s;
+          if (frames[i]) {
+            frames[i].style.transform = `scale(${s.toFixed(3)})`;
+            frames[i].style.opacity = op.toFixed(3);
+          }
+        }
+      }
+    };
+
+    const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const remeasure = () => { measure(); kick(); };
+
+    measure();
+    paint();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", remeasure, { passive: true });
+    window.addEventListener("load", remeasure, { once: true });
+    new ResizeObserver(remeasure).observe(root);
+
     root.setAttribute("data-ready", "");
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
