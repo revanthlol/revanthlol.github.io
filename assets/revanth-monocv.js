@@ -2,8 +2,375 @@
   const BASE = document.body.getAttribute("data-mc-base") || ".";
   const PAGE = document.body.getAttribute("data-mc-page") || "home";
   const SLUG = document.body.getAttribute("data-mc-slug") || "";
-  const ALL_PROJECTS = [{"slug": "hopscot", "name": "Hopscot", "category": "Desktop app", "language": "Rust", "description": "Rust software KVM for KDE Wayland and Windows with WebRTC.rs DTLS, 6-digit pairing, clipboard sync, and LAN file transfers.", "links": [{"label": "GitHub", "href": "https://github.com/hopscot-app/hopscot"}, {"label": "Live site", "href": "https://hopscot-app.github.io/"}], "features": ["Encrypted WebRTC.rs DTLS input sharing across KDE Wayland and Windows", "6-digit LAN pairing with SHA-256 verification and workspace canvas", "Bidirectional clipboard sync and peer-to-peer LAN file transfers"]}, {"slug": "leprint", "name": "LePrint", "category": "Web app", "language": "JavaScript", "description": "QR-based print, scan and copy kiosk system I'm a business partner in, with a web interface and a local printer agent.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/LePrint"}, {"label": "Live site", "href": "https://leprint.in/"}], "features": ["QR-based document upload", "Local printer and scanner agent", "Print job status"]}, {"slug": "cyclr", "name": "cyclr", "category": "Browser extension", "language": "JavaScript", "description": "A keyboard-driven tab switcher for Chromium and Firefox, with previews and configurable shortcuts.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/cyclr"}, {"label": "Live site", "href": "https://cyclrr.vercel.app/"}], "features": ["Keyboard tab navigation", "Tab previews", "Configurable shortcuts"]}, {"slug": "socialmesh", "name": "SocialMesh", "category": "Web app", "language": "PHP", "description": "Self-hosted social media scheduling and publishing platform created as a fork of Shoutrrr, with branding, Docker HMR dev, GHCR CI, and nginx deployment.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/socialmesh"}, {"label": "Live site", "href": "https://socialmesh.ocus.qd.je/"}], "features": ["Multi-account publishing, queues, calendars, and team workspaces", "SocialMesh branding, logo/favicon assets, and dashboard polish", "Docker HMR dev, private GHCR CI, and nginx loopback production setup"]}, {"slug": "slotforge", "name": "SlotForge", "category": "Web app", "language": "TypeScript", "description": "An academic timetable app that models scheduling constraints and generates schedules with OR-Tools.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/SlotForge"}, {"label": "Live site", "href": "https://slotforge-main.vercel.app/"}], "features": ["Scheduling constraints", "Schedule generation with OR-Tools", "Conflict inspection and schedule export"]}, {"slug": "erp", "name": "erp", "category": "Web app", "language": "TypeScript", "description": "An unofficial interface for a college student portal, with attendance, results and profile views.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/erp"}, {"label": "Live site", "href": "https://erp-la.vercel.app/"}], "features": ["Attendance views", "Results and profile views", "Unofficial student portal interface"]}, {"slug": "typd", "name": "typd", "category": "Linux utility", "language": "Rust", "description": "A Wayland virtual keyboard with a draggable, resizable interface and on-screen key feedback.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/typd"}], "features": ["On-screen Wayland keyboard", "Draggable and resizable interface", "On-screen key feedback"]}, {"slug": "textfx", "name": "TextFX", "category": "Developer tool", "language": "TypeScript", "description": "An animated SVG text generator with per-line fonts, colors, timing and cursor controls.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/TextFX"}, {"label": "Live site", "href": "https://textfxsvg.vercel.app/"}], "features": ["Per-line fonts and colors", "Typing, deletion and cursor controls", "SVG export"]}, {"slug": "focusd", "name": "focusd", "category": "Linux utility", "language": "Rust", "description": "A Linux window-time tracker with local SQLite storage and support for Hyprland and X11.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/focusd"}], "features": ["Local SQLite window-time records", "CLI reports and export", "Hyprland and X11 support"]}, {"slug": "appimagekit", "name": "AppImageKit", "category": "Linux utility", "language": "Python", "description": "A modern GTK4/Libadwaita AppImage manager for Linux with desktop integration, updates, SHA256 checks, and a CLI.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/appimagekit"}], "features": ["App store-style GTK4/Libadwaita grid with desktop entry editor", "AppImageUpdate (zsync), GitHub Releases, and manual URL updates", "Sandbox detection, backup/export, SHA256 verification, and CLI"]}, {"slug": "windseal-backend", "name": "Windseal Backend", "category": "Backend / ERP", "language": "Python", "description": "ERPNext v16 backend and isolated Tally sync bridge for Windseal Hardware Industries, with versioned APIs, Go sync agent, Docker/n8n stack, and OpenAPI 3.1.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/windseal-backend"}], "features": ["Installable Frappe/ERPNext v16 custom app (windseal_core) and domain model", "Isolated Tally XML adapter with delete-sync reconciliation and Go Windows agent", "Docker Compose, Caddy, n8n automations, OpenAPI 3.1 contract, and unit tests"]}, {"slug": "powermech-solutions", "name": "Powermech Solutions", "category": "Website", "language": "", "description": "Marketing and product catalogue website for Powermech Solutions covering industrial control panels (MCC, PCC, LT boards) and engineering services.", "links": [{"label": "Live site", "href": "https://powermech-solutions.vercel.app/"}], "features": ["Custom product and service dropdown navigation across 25+ pages", "Adapted product catalogue, services, About, Contact, and legal pages", "SEO metadata (robots.txt, sitemap.xml, llms.txt) and Playwright checks"]}, {"slug": "ebin-growth", "name": "Ebin Growth Engine", "category": "Web app", "language": "TypeScript", "description": "Internal sales operations platform for Ebin Tech with business research, eligibility checks, mock-only campaigns, inbound reply handling, CRM, and email studio.", "links": [], "features": ["34-table Drizzle/PostgreSQL schema, Zod contracts, and Argon2id auth", "pg-boss worker queue, campaign lifecycle, and inbound reply/bounce handling", "Minimal CRM threads, plain-text email studio, and encrypted backup tooling"]}, {"slug": "new-music-palace", "name": "New Music Palace", "category": "Website", "language": "", "description": "Next.js website scaffold and Phase 1 catalogue direction for New Music Palace (Secunderabad) covering musical instruments, pro audio, repairs, and rentals.", "links": [{"label": "Live site", "href": "https://new-music-palace.vercel.app/"}], "features": ["34-route Next.js 16 App Router scaffold adapted from Framer", "GSAP scroll/reveal motion, geometric branding, and brochure catalogue layout", "Service/enquiry photography, draft compliance pages, and Playwright tests"]}, {"slug": "sampradaya-events", "name": "Sampradaya Events", "category": "Website", "language": "", "description": "Static website for Sampradaya Events (Hyderabad) featuring hero video, ceremony portals, portfolio gallery, testimonials, and enquiry flows.", "links": [{"label": "Live site", "href": "https://sampradaya-events.vercel.app/"}], "features": ["Widescreen hero video, ceremony portals, and Services scrolling", "Picture-rail portfolio gallery, sticky testimonials carousel, and About story", "Contact sticky hold, SEO metadata, legal pages, and Vercel deployment"]}, {"slug": "malnadu-kitchen", "name": "Malnadu Kitchen", "category": "Website", "language": "TypeScript", "description": "Restaurant website for Malnadu Kitchen (Kompally, Hyderabad) with scroll storytelling, menu tilt animations, testimonials, map footer, and call/WhatsApp handoff.", "links": [{"label": "Live site", "href": "https://malnadu-kitchen-site.vercel.app/"}], "features": ["Scrolling arc food hero, zoom parallax, and pattern marquee", "6-degree menu tilt entrance, scroll storytelling, and testimonials", "Beam footer with location map and call/WhatsApp reservation handoff"]}, {"slug": "kitchen-bots", "name": "Kitchen Bots", "category": "Web app", "language": "TypeScript", "description": "Storefront and B2B platform for commercial BBQ grills and outdoor cooking systems, built on a Turborepo monorepo with Next.js, Payload CMS, and Cloudflare.", "links": [{"label": "GitHub", "href": "https://github.com/kitchen-bots/kitchen-bots"}, {"label": "Live site", "href": "https://kitchen-bots.vercel.app/"}], "features": ["Turborepo pnpm monorepo unifying storefront and operations admin", "Next.js 15, React 19, Payload CMS 3, and Supabase PostgreSQL", "Cloudflare Workers edge router and R2 asset storage"]}, {"slug": "gild", "name": "GILD (Great Indian Legal Diaries)", "category": "Website", "language": "TypeScript", "description": "Editorial podcast website for Great Indian Legal Diaries featuring a cursor-driven owl hero, scroll-video chapters, episode carousel, and guest modal.", "links": [{"label": "Live demo", "href": "https://gild-two.vercel.app/"}], "features": ["Dynamic Notch navbar and cursor-controlled owl gaze hero video poses", "Scroll-driven video chapters with dome-arch unwrap transitions and Lenis", "Kinetic typography manifesto, squeeze episode carousel, and guest modal"]}, {"slug": "fresh360", "name": "Fresh 360", "category": "Website", "language": "", "description": "Website for Fresh 360, a Hyderabad drinks company I'm a business partner in. Three brands: Juicera, Fruizy and Fizzo.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/fresh360"}, {"label": "Live site", "href": "https://fresh360.vercel.app/"}], "features": []}, {"slug": "omrealtor", "name": "omrealtor", "category": "Website", "language": "", "description": "A static website concept for a property advisory firm, with area guides, service pages and contact information.", "links": [{"label": "GitHub", "href": "https://github.com/revanthlol/omrealtor"}], "features": []}];
-  const STACK = [{"name": "Arch Linux", "icon": "./assets/images/stack/archlinux.svg", "url": "https://archlinux.org/", "mono": false}, {"name": "Hyprland", "icon": "./assets/images/stack/hyprland.svg", "url": "https://hyprland.org/", "mono": false}, {"name": "TypeScript", "icon": "./assets/images/stack/typescript.svg", "url": "https://www.typescriptlang.org/", "mono": false}, {"name": "React", "icon": "./assets/images/stack/react.svg", "url": "https://react.dev/", "mono": false}, {"name": "Next.js", "icon": "./assets/images/stack/nextdotjs.svg", "url": "https://nextjs.org/", "mono": true}, {"name": "Node.js", "icon": "./assets/images/stack/nodedotjs.svg", "url": "https://nodejs.org/", "mono": false}, {"name": "Rust", "icon": "./assets/images/stack/rust.svg", "url": "https://www.rust-lang.org/", "mono": true}, {"name": "Python", "icon": "./assets/images/stack/python.svg", "url": "https://www.python.org/", "mono": false}, {"name": "PostgreSQL", "icon": "./assets/images/stack/postgresql.svg", "url": "https://www.postgresql.org/", "mono": false}, {"name": "Docker", "icon": "./assets/images/stack/docker.svg", "url": "https://www.docker.com/", "mono": false}];
+  const ALL_PROJECTS = [
+    {
+      slug: "hopscot",
+      name: "Hopscot",
+      category: "Desktop app",
+      language: "Rust",
+      year: "2026",
+      role: "Creator & Systems Dev",
+      client: "Major Project (Academic)",
+      description: "Cross-platform software KVM for KDE Wayland and Windows with encrypted input sharing, clipboard sync, and LAN file transfers.",
+      tagline: "Cross-platform software KVM for KDE Plasma (Wayland) and Windows with encrypted input, shared clipboard, and LAN file transfers.",
+      links: [
+        { label: "GitHub", href: "https://github.com/hopscot-app/hopscot" },
+        { label: "Live site", href: "https://hopscot-app.github.io/" }
+      ],
+      features: [
+        "Seamless single-keyboard and mouse control across Linux and Windows",
+        "Simple 6-digit pairing with automatic local network discovery",
+        "Shared clipboard and fast drag-free file transfers over LAN"
+      ],
+      story: {
+        brief: "Working across a Linux desktop and a Windows machine usually means juggling two sets of peripherals or relying on slow cloud relays. Hopscot brings them together as one unified workspace directly over your local network.",
+        outcome: "Delivered standalone desktop installers for Windows and Linux, letting users pair machines in seconds with a 6-digit code, share clipboards effortlessly, and transfer files directly over Wi-Fi or Ethernet."
+      },
+      gallerySlots: 4
+    },
+    {
+      slug: "leprint",
+      name: "LePrint",
+      category: "Web app",
+      language: "JavaScript",
+      year: "2025",
+      role: "Co-founder & Developer",
+      client: "Business Partner",
+      description: "QR-based print, scan and copy kiosk system I'm a business partner in, with a web interface and a local printer agent.",
+      links: [
+        { label: "GitHub", href: "https://github.com/revanthlol/LePrint" },
+        { label: "Live site", href: "https://leprint.in/" }
+      ],
+      features: ["QR-based document upload", "Local printer and scanner agent", "Print job status"]
+    },
+    {
+      slug: "cyclr",
+      name: "cyclr",
+      category: "Browser extension",
+      language: "JavaScript",
+      description: "A keyboard-driven tab switcher for Chromium and Firefox, with previews and configurable shortcuts.",
+      links: [
+        { label: "GitHub", href: "https://github.com/revanthlol/cyclr" },
+        { label: "Live site", href: "https://cyclrr.vercel.app/" }
+      ],
+      features: ["Keyboard tab navigation", "Tab previews", "Configurable shortcuts"]
+    },
+    {
+      slug: "socialmesh",
+      name: "SocialMesh",
+      category: "Web app",
+      language: "PHP",
+      year: "2026",
+      role: "Creator",
+      client: "Ebin Tech",
+      description: "Self-hosted social media scheduling and publishing platform supporting multi-account publishing, queues, calendars, analytics, and team workspaces.",
+      links: [
+        { label: "GitHub", href: "https://github.com/revanthlol/socialmesh" },
+        { label: "Live site", href: "https://socialmesh.ocus.qd.je/" }
+      ],
+      features: [
+        "Multi-account publishing, queues, calendars, and analytics across 7 social networks",
+        "Custom SocialMesh brand identity, icons, and polished team workspace UI",
+        "Self-hosted deployment with zero recurring per-seat SaaS costs"
+      ],
+      story: {
+        brief: "Ebin Tech needed a self-hosted, whitelabeled social media scheduling and publishing platform under internal ownership without recurring per-seat SaaS limits.",
+        outcome: "Launched a unified publishing hub where teams can schedule posts, manage content calendars, and track analytics across X, Bluesky, LinkedIn, Facebook, Instagram, Threads, and Discord from one place."
+      },
+      gallery: [
+        { src: "assets/projects/socialmesh/desktop.webp", label: "Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/socialmesh/tablet.webp", label: "Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/socialmesh/mobile.webp", label: "Mobile", meta: "390px", portrait: true }
+      ]
+    },
+    {
+      slug: "slotforge",
+      name: "SlotForge",
+      category: "Web app",
+      language: "TypeScript",
+      year: "2025",
+      role: "Creator",
+      client: "Mini Project (Academic)",
+      description: "An academic timetable app that models scheduling constraints and automatically generates conflict-free schedules.",
+      links: [
+        { label: "GitHub", href: "https://github.com/revanthlol/SlotForge" },
+        { label: "Live site", href: "https://slotforge-main.vercel.app/" }
+      ],
+      features: ["Constraint-based scheduling", "Automated conflict-free timetable generation", "Conflict inspection and schedule export"]
+    },
+    {
+      slug: "erp",
+      name: "erp",
+      category: "Web app",
+      language: "TypeScript",
+      description: "An unofficial interface for a college student portal, with attendance, results and profile views.",
+      links: [
+        { label: "GitHub", href: "https://github.com/revanthlol/erp" },
+        { label: "Live site", href: "https://erp-la.vercel.app/" }
+      ],
+      features: ["Attendance views", "Results and profile views", "Unofficial student portal interface"]
+    },
+    {
+      slug: "typd",
+      name: "typd",
+      category: "Linux utility",
+      language: "Rust",
+      description: "A Wayland virtual keyboard with a draggable, resizable interface and on-screen key feedback.",
+      links: [{ label: "GitHub", href: "https://github.com/revanthlol/typd" }],
+      features: ["On-screen Wayland keyboard", "Draggable and resizable interface", "On-screen key feedback"]
+    },
+    {
+      slug: "textfx",
+      name: "TextFX",
+      category: "Developer tool",
+      language: "TypeScript",
+      description: "An animated SVG text generator with per-line fonts, colors, timing and cursor controls.",
+      links: [
+        { label: "GitHub", href: "https://github.com/revanthlol/TextFX" },
+        { label: "Live site", href: "https://textfxsvg.vercel.app/" }
+      ],
+      features: ["Per-line fonts and colors", "Typing, deletion and cursor controls", "SVG export"]
+    },
+    {
+      slug: "focusd",
+      name: "focusd",
+      category: "Linux utility",
+      language: "Rust",
+      description: "A Linux window-time tracker with local SQLite storage and support for Hyprland and X11.",
+      links: [{ label: "GitHub", href: "https://github.com/revanthlol/focusd" }],
+      features: ["Local SQLite window-time records", "CLI reports and export", "Hyprland and X11 support"]
+    },
+    {
+      slug: "appimagekit",
+      name: "AppImageKit",
+      category: "Linux utility",
+      language: "Python",
+      description: "A modern GTK4/Libadwaita AppImage manager for Linux with desktop integration, updates, SHA256 checks, and a CLI.",
+      links: [{ label: "GitHub", href: "https://github.com/revanthlol/appimagekit" }],
+      features: ["App store-style GTK4/Libadwaita grid with desktop entry editor", "AppImageUpdate (zsync), GitHub Releases, and manual URL updates", "Sandbox detection, backup/export, SHA256 verification, and CLI"]
+    },
+    {
+      slug: "windseal-backend",
+      name: "Windseal Backend",
+      category: "Backend / ERP",
+      language: "Python",
+      year: "2026",
+      role: "Sole Backend & Infra Dev",
+      client: "Windseal Hardware (Ebin Tech)",
+      description: "ERP and CRM backend for Windseal Hardware Industries — supporting product catalogs, multi-branch stock visibility, B2B enquiries, quote-to-invoice flows, 10-year warranty checks, and Tally integration.",
+      links: [{ label: "GitHub", href: "https://github.com/revanthlol/windseal-backend" }],
+      features: [
+        "Unified product catalog, multi-branch inventory, and B2B lead-to-invoice workflows",
+        "Automated two-way Tally synchronization for accounts and billing",
+        "10-year warranty verification and executive KPI reporting"
+      ],
+      story: {
+        brief: "Windseal Hardware Industries — an ISO 9001:2015 certified manufacturer and pan-India distributor of uPVC and aluminium door/window hardware — needed a unified ERP and CRM system covering product catalogs, multi-branch stock, B2B enquiries, quote-to-invoice workflows, and 10-year warranty checks.",
+        outcome: "Delivered a complete, reliable operations backbone that keeps multi-branch inventory, B2B sales, warranty checks, and Tally accounting in sync automatically, paired with an executive dashboard."
+      },
+      gallery: [
+        { src: "assets/projects/windseal-backend/desktop.webp", label: "Backend & API — Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/windseal-backend/tablet.webp", label: "Backend & API — Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/windseal-backend/mobile.webp", label: "Backend & API — Mobile", meta: "390px", portrait: true },
+        { src: "assets/projects/windseal-backend/dashboard-desktop.webp", label: "Frontend Dashboard (Template) — Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/windseal-backend/dashboard-tablet.webp", label: "Frontend Dashboard — Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/windseal-backend/dashboard-mobile.webp", label: "Frontend Dashboard — Mobile", meta: "390px", portrait: true }
+      ]
+    },
+    {
+      slug: "powermech-solutions",
+      name: "Powermech Solutions",
+      category: "Website",
+      language: "",
+      year: "2026",
+      role: "Sole Developer",
+      client: "Powermech Solutions (Ebin Tech)",
+      description: "Marketing and product catalogue website for Powermech Solutions, covering industrial electrical control panels (MCC, PCC, LT distribution boards) and electrical engineering services.",
+      links: [{ label: "Live site", href: "https://powermech-solutions.vercel.app/" }],
+      features: [
+        "Structured product and service dropdown navigation across 25+ pages",
+        "Dedicated industrial catalogue, engineering services, About, and Contact pages",
+        "Search-ready metadata and responsive layouts across all screen sizes"
+      ],
+      story: {
+        brief: "Powermech Solutions needed a clear, authoritative marketing and product catalogue website showcasing MCC, PCC, LT distribution boards, and electrical engineering services.",
+        outcome: "Shipped a fast, 25+ page industrial catalogue site that makes it effortless for B2B buyers to browse control panels, explore services, and submit enquiries from any device."
+      },
+      gallery: [
+        { src: "assets/projects/powermech-solutions/desktop.webp", label: "Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/powermech-solutions/tablet.webp", label: "Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/powermech-solutions/mobile.webp", label: "Mobile", meta: "390px", portrait: true }
+      ]
+    },
+    {
+      slug: "ebin-growth",
+      name: "Ebin Growth Engine",
+      category: "Web app",
+      language: "TypeScript",
+      year: "2026",
+      role: "Sole Engineer",
+      client: "Ebin Tech (Internal)",
+      description: "Internal sales operations platform for Ebin Tech covering business research and eligibility workflows, campaign management, inbound reply handling, a minimal CRM, and an email studio.",
+      links: [],
+      features: [
+        "Business research, lead eligibility workflows, and campaign lifecycle management",
+        "Inbound reply and bounce tracking inside a clean, focused CRM",
+        "Built-in plain-text email studio with safe pre-launch readiness checks"
+      ],
+      story: {
+        brief: "Ebin Tech needed an internal sales operations platform to unify business research, eligibility checks, outreach campaigns, inbound replies, and email authoring in one place.",
+        outcome: "Delivered an end-to-end internal growth and CRM workspace that streamlines prospect qualification, campaign organization, and reply tracking for the sales team."
+      },
+      gallery: [
+        { src: "assets/projects/ebin-growth/desktop.webp", label: "Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/ebin-growth/tablet.webp", label: "Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/ebin-growth/mobile.webp", label: "Mobile", meta: "390px", portrait: true }
+      ]
+    },
+    {
+      slug: "new-music-palace",
+      name: "New Music Palace",
+      category: "Website",
+      language: "",
+      year: "2026",
+      role: "Sole Developer",
+      client: "New Music Palace (Ebin Tech)",
+      description: "Website scaffold and Phase 1 catalogue direction for New Music Palace (Secunderabad), covering musical instruments, pro audio categories, repairs, rentals, event setup, and enquiries.",
+      links: [{ label: "Live site", href: "https://new-music-palace.vercel.app/" }],
+      features: [
+        "34-route digital catalogue covering instruments, pro audio, and services",
+        "Clean brochure-style layout with smooth motion and custom branding",
+        "Dedicated repair, rental, event setup, and customer enquiry flows"
+      ],
+      story: {
+        brief: "New Music Palace in Secunderabad needed a modern digital presence to showcase musical instruments, pro audio gear, repair/rental/event services, and customer enquiries.",
+        outcome: "Established a 34-page Phase 1 catalogue foundation that brings their showroom, services, and enquiry flows online—ready to grow into full e-commerce."
+      },
+      gallery: [
+        { src: "assets/projects/new-music-palace/desktop.webp", label: "Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/new-music-palace/tablet.webp", label: "Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/new-music-palace/mobile.webp", label: "Mobile", meta: "390px", portrait: true }
+      ]
+    },
+    {
+      slug: "sampradaya-events",
+      name: "Sampradaya Events",
+      category: "Website",
+      language: "",
+      year: "2026",
+      role: "Sole Developer",
+      client: "Sampradaya Events (Ebin Tech)",
+      description: "Website for Sampradaya Events, a bespoke wedding and family ceremony planning and decor business in Hyderabad, featuring ceremony storytelling, portfolio galleries, testimonials, and enquiry flows.",
+      links: [{ label: "Live site", href: "https://sampradaya-events.vercel.app/" }],
+      features: [
+        "Widescreen hero video and ceremony-focused storytelling",
+        "Interactive portfolio galleries and sticky client testimonials",
+        "Clear Services, About, and direct enquiry sections across all devices"
+      ],
+      story: {
+        brief: "Sampradaya Events in Hyderabad needed a bespoke wedding and family ceremony planning website that conveys warmth, tradition, and visual craft across devices.",
+        outcome: "Launched a high-craft showcase site that highlights past ceremonies, builds trust through client testimonials, and guides families smoothly to event enquiries."
+      },
+      gallery: [
+        { src: "assets/projects/sampradaya-events/desktop.webp", label: "Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/sampradaya-events/tablet.webp", label: "Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/sampradaya-events/mobile.webp", label: "Mobile", meta: "390px", portrait: true }
+      ]
+    },
+    {
+      slug: "malnadu-kitchen",
+      name: "Malnadu Kitchen",
+      category: "Website",
+      language: "TypeScript",
+      year: "2026",
+      role: "Sole Developer",
+      client: "Malnadu Kitchen (Ebin Tech)",
+      description: "Restaurant website for Malnadu Kitchen in Kompally, Hyderabad, showcasing Telangana cuisine, menu highlights, customer testimonials, location map, and call/WhatsApp reservation handoff.",
+      links: [{ label: "Live site", href: "https://malnadu-kitchen-site.vercel.app/" }],
+      features: [
+        "Atmospheric food storytelling with animated menu highlights",
+        "Customer testimonials and interactive Kompally location map",
+        "One-tap call and WhatsApp reservation handoff"
+      ],
+      story: {
+        brief: "Malnadu Kitchen in Kompally, Hyderabad needed an atmospheric restaurant website highlighting authentic Telangana cuisine, signature dishes, and instant table reservations.",
+        outcome: "Shipped a fast, inviting restaurant experience that turns visitors into diners with visual menu highlights and instant call or WhatsApp booking."
+      },
+      gallery: [
+        { src: "assets/projects/malnadu-kitchen/desktop.webp", label: "Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/malnadu-kitchen/tablet.webp", label: "Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/malnadu-kitchen/mobile.webp", label: "Mobile", meta: "390px", portrait: true }
+      ]
+    },
+    {
+      slug: "gild",
+      name: "GILD (Great Indian Legal Diaries)",
+      category: "Website",
+      language: "TypeScript",
+      year: "2026",
+      role: "Sole Frontend Developer",
+      client: "GILD / LawVyn.ai (Ebin Tech)",
+      description: "Editorial podcast website for GILD — Great Indian Legal Diaries (\"The Law, On the Record\"), hosted by Ravi Daparthi (LawVyn.ai), presenting episodes, legal themes, host profile, and guest inquiry flows.",
+      links: [{ label: "Live demo", href: "https://gild-two.vercel.app/" }],
+      features: [
+        "Archival editorial layout with interactive cursor-responsive hero",
+        "Smooth scroll-driven chapter transitions and episode carousel",
+        "Host profile and streamlined guest inquiry flow"
+      ],
+      story: {
+        brief: "Great Indian Legal Diaries (GILD), hosted by Ravi Daparthi (LawVyn.ai), needed an archival, cinematic editorial website to present episodes, legal themes, host background, and guest inquiries.",
+        outcome: "Delivered an expressive, memorable podcast home that elevates the show's editorial voice and makes episode discovery and guest pitches effortless."
+      },
+      gallery: [
+        { src: "assets/projects/gild/desktop.webp", label: "Desktop", meta: "1440px", wide: true },
+        { src: "assets/projects/gild/tablet.webp", label: "Tablet", meta: "768px", portrait: true },
+        { src: "assets/projects/gild/mobile.webp", label: "Mobile", meta: "390px", portrait: true }
+      ]
+    },
+    {
+      slug: "kitchen-bots",
+      name: "Kitchen Bots",
+      category: "Web app",
+      language: "TypeScript",
+      year: "2026",
+      role: "Developer",
+      client: "Kitchen Bots (Ebin Tech)",
+      description: "Storefront and B2B platform for commercial BBQ grills and outdoor cooking systems.",
+      links: [
+        { label: "GitHub", href: "https://github.com/kitchen-bots/kitchen-bots" },
+        { label: "Live site", href: "https://kitchen-bots.vercel.app/" }
+      ],
+      features: ["Unified storefront and operations admin", "B2B product showcase and enquiry workflows", "Fast edge-delivered media and pages"]
+    },
+    {
+      slug: "fresh360",
+      name: "Fresh 360",
+      category: "Website",
+      language: "",
+      year: "2025",
+      role: "Business Partner",
+      client: "Business Partner",
+      description: "Website for Fresh 360, a Hyderabad drinks company I'm a business partner in. Three brands: Juicera, Fruizy and Fizzo.",
+      links: [
+        { label: "GitHub", href: "https://github.com/revanthlol/fresh360" },
+        { label: "Live site", href: "https://fresh360.vercel.app/" }
+      ],
+      features: []
+    },
+    {
+      slug: "omrealtor",
+      name: "omrealtor",
+      category: "Website",
+      language: "",
+      year: "2025",
+      role: "Sole Developer",
+      client: "Independent Client",
+      description: "A static website concept for a property advisory firm, with area guides, service pages and contact information.",
+      links: [{ label: "GitHub", href: "https://github.com/revanthlol/omrealtor" }],
+      features: []
+    }
+  ];
+  const STACK = [{"name": "Linux", "icon": "./assets/images/stack/linux.svg", "url": "https://www.kernel.org/", "mono": false}, {"name": "GitHub", "icon": "./assets/images/stack/github.svg", "url": "https://github.com/revanthlol", "mono": true}, {"name": "TypeScript", "icon": "./assets/images/stack/typescript.svg", "url": "https://www.typescriptlang.org/", "mono": false}, {"name": "React", "icon": "./assets/images/stack/react.svg", "url": "https://react.dev/", "mono": false}, {"name": "Next.js", "icon": "./assets/images/stack/nextdotjs.svg", "url": "https://nextjs.org/", "mono": true}, {"name": "Node.js", "icon": "./assets/images/stack/nodedotjs.svg", "url": "https://nodejs.org/", "mono": false}, {"name": "Rust", "icon": "./assets/images/stack/rust.svg", "url": "https://www.rust-lang.org/", "mono": true}, {"name": "Python", "icon": "./assets/images/stack/python.svg", "url": "https://www.python.org/", "mono": false}, {"name": "PostgreSQL", "icon": "./assets/images/stack/postgresql.svg", "url": "https://www.postgresql.org/", "mono": false}, {"name": "Docker", "icon": "./assets/images/stack/docker.svg", "url": "https://www.docker.com/", "mono": false}];
   const SOCIALS = [{"label": "GitHub", "handle": "github.com/revanthlol", "url": "https://github.com/revanthlol", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#181717\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>GitHub</title><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>"}, {"label": "X", "handle": "@revanthlol", "url": "https://x.com/revanthlol", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#000000\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>X</title><path d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg>"}, {"label": "Instagram", "handle": "@revanthloll", "url": "https://www.instagram.com/revanthloll/", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#FF0069\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Instagram</title><path d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg>"}, {"label": "Reddit", "handle": "u/ocusii", "url": "https://www.reddit.com/user/ocusii", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#FF4500\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Reddit</title><path d=\"M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z\"/></svg>"}, {"label": "Pinterest", "handle": "ocuslol", "url": "https://in.pinterest.com/ocuslol/", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#BD081C\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Pinterest</title><path d=\"M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z\"/></svg>"}, {"label": "Discord", "handle": "ocusi", "url": "https://discord.com/users/1400787457221595230", "svg": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\" fill=\"#5865F2\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Discord</title><path d=\"M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z\"/></svg>"}];
   const TOP5 = ALL_PROJECTS.slice(0, 5);
   const ARROW_SVG = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
@@ -80,6 +447,22 @@
   function patchLinksAndCopy() {
     document.querySelectorAll('#__framer-badge-container, [data-framer-name="Get Template (Remove)"], [data-framer-name="Designed by Pratham"], [data-framer-name="Built in Framer"]').forEach(el => {
       el.classList.add("rev-hidden");
+    });
+
+    document.querySelectorAll('[data-framer-name="Button/LinkedIn"] a, a[name="Button/LinkedIn"]').forEach(a => {
+      if (a.dataset.revGh) return;
+      a.dataset.revGh = "1";
+      a.setAttribute("href", "https://github.com/revanthlol");
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+      a.setAttribute("aria-label", "GitHub");
+      a.querySelectorAll("svg").forEach(svg => {
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.innerHTML = '<path fill="var(--1m973uw, currentColor)" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>';
+      });
+      a.querySelectorAll("p, span").forEach(el => {
+        if (el.children.length === 0 && el.textContent.trim() === "LinkedIn") el.textContent = "GitHub";
+      });
     });
 
     document.querySelectorAll("a[href]").forEach(a => {
@@ -166,7 +549,95 @@
       if (t === "Type tester") el.textContent = "Hopscot";
       if (t === "Berlin") el.textContent = "Hyderabad";
       if (t === "English, German") el.textContent = "English";
+      if (t === "Linux & Wayland") el.textContent = "Linux Administration";
+      if (t === "Built full-stack client sites, custom backends, and APIs.") el.textContent = "Delivered client websites (Powermech, Malnadu Kitchen, GILD, Kitchen Bots, Sampradaya, New Music Palace) plus Windseal Backend, Ebin Growth & SocialMesh.";
+      if (t === "Windseal Backend, Powermech, Malnadu Kitchen, Kitchen Bots, GILD.") el.textContent = "Open-source tools (Hopscot, AppImageKit, cyclr, focusd, typd) and independent client site omrealtor.";
     });
+
+    document.querySelectorAll('[data-framer-name="contact"] [data-framer-name="Options"] label').forEach(lbl => {
+      if (lbl.dataset.revToggle) return;
+      lbl.dataset.revToggle = "1";
+      let wasChecked = false;
+      const getRadio = () => lbl.querySelector('input[type="radio"]');
+      lbl.addEventListener("pointerdown", () => {
+        const r = getRadio();
+        wasChecked = !!(r && r.checked);
+      });
+      lbl.addEventListener("click", ev => {
+        const r = getRadio();
+        if (r && wasChecked) {
+          ev.preventDefault();
+          r.checked = false;
+          r.dispatchEvent(new Event("change", { bubbles: true }));
+          r.blur();
+          lbl.blur();
+          wasChecked = false;
+        }
+      });
+    });
+
+    const expSec = document.querySelector('[data-framer-name="Experience"]');
+    if (expSec && !expSec.dataset.revExp) {
+      expSec.dataset.revExp = "1";
+      expSec.addEventListener("click", () => setTimeout(patchLinksAndCopy, 90));
+    }
+
+    const eduSec = document.querySelector('[data-framer-name="Education"]');
+    if (eduSec) {
+      if (!eduSec.dataset.revEdu) {
+        eduSec.dataset.revEdu = "1";
+        eduSec.addEventListener("click", () => setTimeout(patchLinksAndCopy, 90));
+      }
+      const eduMap = {
+        "Berlin State University": "Loyola Academy Degree and PG College",
+        "BSc in Media Informatics": "B.Sc. Computer Science & Engg",
+        "Sep 2013 – Jun 2017": "Jul 2024 – May 2027",
+        "2017": "6th Sem",
+        "Thesis on interface motion": "Hopscot — Major Project",
+        "How animation affects task completion.": "Cross-platform software KVM for Linux & Windows.",
+        "2016": "5th Sem",
+        "Lead, student game jam": "SlotForge — Mini Project",
+        "Ran a 48-hour jam with 60 students.": "Automated constraint-based academic timetable generator.",
+        "2013": "Jul 2024",
+        "Started the BSc": "Started B.Sc. CSE",
+        "Computer science, design and HCI.": "Currently in final year (6th semester).",
+        "School of Motion": "Student Council — Loyola Academy",
+        "Certificate in Motion Design": "Website & Technical Head",
+        "Sep 2018 – Jun 2019": "2026 – 2027",
+        "2019": "3rd Year",
+        "Finished with honours": "Website & Technical Head",
+        "Animation principles, timing and easing.": "Managing Student Council web presence and technical operations.",
+        "2018": "2026–27",
+        "Live": "2026–27",
+        "Started part-time": "Event & Campus Tech",
+        "Learning motion to bring it into code.": "Supporting college-wide technical & digital initiatives.",
+        "Joined as Web developer": "Event & Campus Tech",
+        "Hopscot, LePrint, cyclr, typd, focusd, AppImageKit.": "Supporting college-wide technical & digital initiatives."
+      };
+      eduSec.querySelectorAll("p, span, h2, h3").forEach(el => {
+        if (el.children.length > 0) return;
+        const txt = (el.textContent || "").trim();
+        if (eduMap[txt]) el.textContent = eduMap[txt];
+      });
+      eduSec.querySelectorAll("img").forEach(im => {
+        const s = im.getAttribute("src") || "";
+        if (s.includes("4EbuvMvZD0yeMz3l4BI4GYdxJE") || s.includes("7c5ku61BA1Ebf7JffpOTlAcBFA")) {
+          im.src = asset("assets/images/loyola-academy.png");
+          im.removeAttribute("srcset");
+          im.style.objectFit = "contain";
+          im.style.background = "#ffffff";
+          im.style.padding = "3px";
+        }
+      });
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let tn;
+    while ((tn = walker.nextNode())) {
+      if (tn.nodeValue && tn.nodeValue.includes("December 31, 2026")) {
+        tn.nodeValue = tn.nodeValue.replace(/on December 31, 2026/g, "in December 2026").replace(/December 31, 2026/g, "December 2026");
+      }
+    }
   }
 
   function mountTechStackKeycaps() {
@@ -376,8 +847,13 @@
     const section = wrap.firstElementChild;
     host.style.display = "none";
     host.parentNode.insertBefore(section, host.nextSibling);
+    section.addEventListener("click", () => {
+      try { sessionStorage.removeItem("mcv:fromProjects"); } catch (e) {}
+    });
     initSelectedWorkScroll(section, { minScale: 0.4, fillAt: 30, smoothness: 0.1, zoom: 0.25, shrinkOnExit: true });
   }
+
+  const BACK_ARROW_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function mountSubpageInRealShell() {
     if (PAGE === "home" || document.getElementById("rev-monocv-page")) return;
@@ -386,93 +862,151 @@
 
     const page = document.createElement("div");
     page.id = "rev-monocv-page";
-    const back = `<a class="mcv-back" href="${esc(BASE + "/index.html")}">← Back to home</a>`;
+    const backHome = `<a class="mcv-back" href="${esc(BASE + "/index.html")}">${BACK_ARROW_SVG}<span>Back to home</span></a>`;
 
     if (PAGE === "projects") {
-      page.innerHTML = back + swsMarkup(
+      page.innerHTML = backHome + swsMarkup(
         ALL_PROJECTS,
         `<span class="sws-hl">All projects</span><span class="sws-count">(${String(ALL_PROJECTS.length).padStart(2, "0")})</span>`,
         "",
         "rev-monocv-all"
       );
       container.appendChild(page);
-      initSelectedWorkScroll(document.getElementById("rev-monocv-all"), { minScale: 0.4, fillAt: 30, smoothness: 0.1, zoom: 0.25, shrinkOnExit: true });
+      const allEl = document.getElementById("rev-monocv-all");
+      if (allEl) {
+        allEl.addEventListener("click", () => {
+          try { sessionStorage.setItem("mcv:fromProjects", "1"); } catch (e) {}
+        });
+        initSelectedWorkScroll(allEl, { minScale: 0.4, fillAt: 30, smoothness: 0.1, zoom: 0.25, shrinkOnExit: true });
+      }
       return;
     }
 
     if (PAGE === "detail") {
       const idx = ALL_PROJECTS.findIndex(p => p.slug === SLUG);
-      const p = ALL_PROJECTS[idx >= 0 ? idx : 0];
-      const nxt = ALL_PROJECTS[((idx >= 0 ? idx : 0) + 1) % ALL_PROJECTS.length];
-      const prv = ALL_PROJECTS[((idx >= 0 ? idx : 0) - 1 + ALL_PROJECTS.length) % ALL_PROJECTS.length];
-      const liveLink = (p.links.find(l => /live|site/i.test(l.label)) || {}).href || "";
-      const ghLink = (p.links.find(l => /github/i.test(l.label)) || {}).href || "";
-      const actions =
-        (liveLink ? `<a class="mcv-btn primary" href="${esc(liveLink)}" target="_blank" rel="noopener noreferrer">View live ↗</a>` : "") +
-        (ghLink ? `<a class="mcv-btn" href="${esc(ghLink)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : "");
-
-      if (p.slug === "hopscot") {
-        const feats = p.features.map(f => `<li>${esc(f)}</li>`).join("");
-        const slots = [1, 2, 3, 4].map(n => `<div class="mcv-slot">${IMG_ICON}<span>Gallery 0${n} — placeholder</span></div>`).join("");
-        page.innerHTML =
-          back +
-          `<header class="mcv-detail-head">` +
-            `<div class="mcv-title-row"><h1 class="mcv-detail-title">Hopscot</h1><div class="mcv-actions">${actions}</div></div>` +
-            `<p class="mcv-tagline">Cross-platform software KVM for KDE Plasma (Wayland) and Windows with encrypted input, shared clipboard, and LAN file transfers.</p>` +
-          `</header>` +
-          `<div class="mcv-cover"><img src="${esc(asset("assets/projects/hopscot.webp"))}" alt="Hopscot UI screenshot"></div>` +
-          `<dl class="mcv-meta">` +
-            `<div><dt>Year</dt><dd>2026</dd></div>` +
-            `<div><dt>Role</dt><dd>Creator &amp; Systems Dev</dd></div>` +
-            `<div><dt>Client</dt><dd>Open source</dd></div>` +
-            `<div><dt>Tools</dt><dd>Rust, WebRTC.rs, egui, libei</dd></div>` +
-          `</dl>` +
-          `<section class="mcv-section"><span class="mcv-pill">Story</span>` +
-            `<div class="mcv-card">` +
-              `<div class="mcv-story-part"><h3>The brief</h3><p>Working across a KDE Plasma Wayland desktop and a Windows machine usually means juggling two sets of peripherals or trusting a cloud relay. Hopscot brings them together as one keyboard and mouse directly over the local network.</p></div>` +
-              `<div class="mcv-div"></div>` +
-              `<div class="mcv-story-part"><h3>The approach</h3><p>Built as a modular Rust workspace pairing a background daemon and CLI with a native monochrome egui/eframe desktop UI. Input flows over WebRTC.rs DTLS on UDP with pinned SHA-256 certificate fingerprints, using libei / InputCapture portal v2 on Wayland and low-level hooks / SendInput on Windows. Screen arrangement syncs across workspace members with expiring 6-digit pairing codes.</p></div>` +
-              `<div class="mcv-div"></div>` +
-              `<div class="mcv-story-part"><h3>Outcome</h3><p>Shipped standalone installers for Windows x64 and Linux x64/ARM64 with SHA-256 verification, DNS-SD reconnection over Wi-Fi or direct Ethernet, opt-in 64 KiB clipboard sync, and explicit offer/accept TLS file transfers.</p><ul class="mcv-list">${feats}</ul></div>` +
-            `</div>` +
-          `</section>` +
-          `<section class="mcv-kpis">` +
-            `<div class="mcv-kpi"><span class="mcv-kpi-val">DTLS</span><span class="mcv-kpi-lbl">Encrypted P2P input over UDP</span></div>` +
-            `<div class="mcv-kpi"><span class="mcv-kpi-val">6-digit</span><span class="mcv-kpi-lbl">SHA-256 pinned LAN pairing</span></div>` +
-            `<div class="mcv-kpi"><span class="mcv-kpi-val">2 OS</span><span class="mcv-kpi-lbl">KDE Wayland &amp; Windows</span></div>` +
-          `</section>` +
-          `<section class="mcv-section"><span class="mcv-pill">Gallery</span><div class="mcv-gallery">${slots}</div></section>` +
-          `<section class="mcv-section"><span class="mcv-pill">Next Project</span>` +
-            `<a class="mcv-next" href="${esc(BASE + "/projects/" + nxt.slug + ".html")}">` +
-              `<div><div class="mcv-next-lbl">Up next · ${esc(nxt.category)}</div><h2 class="mcv-next-title">${esc(nxt.name)}</h2><p class="mcv-next-desc">${esc(nxt.description)}</p></div>` +
-              `<div class="mcv-next-thumb"><img src="${esc(asset("assets/projects/" + nxt.slug + ".webp"))}" alt="${esc(nxt.name)}"></div>` +
-            `</a>` +
-          `</section>`;
-      } else {
-        const feats = p.features.length
-          ? `<section class="mcv-section"><span class="mcv-pill">Highlights</span><div class="mcv-card"><div class="mcv-story-part"><ul class="mcv-list" style="margin-top:0">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></div></section>`
-          : "";
-        page.innerHTML =
-          back +
-          `<header class="mcv-detail-head">` +
-            `<div class="mcv-title-row"><h1 class="mcv-detail-title">${esc(p.name)}</h1><div class="mcv-actions">${actions}</div></div>` +
-            `<p class="mcv-tagline">${esc(p.description)}</p>` +
-          `</header>` +
-          `<div class="mcv-cover"><img src="${esc(asset("assets/projects/" + p.slug + ".webp"))}" alt="${esc(p.name)} screenshot"></div>` +
-          `<dl class="mcv-meta">` +
-            `<div><dt>Category</dt><dd>${esc(p.category)}</dd></div>` +
-            `<div><dt>Language</dt><dd>${esc(p.language || "Web")}</dd></div>` +
-            `<div><dt>Index</dt><dd>${String((idx >= 0 ? idx : 0) + 1).padStart(2, "0")} / ${String(ALL_PROJECTS.length).padStart(2, "0")}</dd></div>` +
-            `<div><dt>Status</dt><dd>Shipped</dd></div>` +
-          `</dl>` +
-          feats +
-          `<nav class="mcv-pager" aria-label="Project navigation">` +
-            `<a href="${esc(BASE + "/projects/" + prv.slug + ".html")}"><span>← Previous</span><strong>${esc(prv.name)}</strong></a>` +
-            `<a href="${esc(BASE + "/projects/" + nxt.slug + ".html")}"><span>Next →</span><strong>${esc(nxt.name)}</strong></a>` +
-          `</nav>`;
-      }
+      const safeIdx = idx >= 0 ? idx : 0;
+      const p = ALL_PROJECTS[safeIdx];
+      const nxt = ALL_PROJECTS[(safeIdx + 1) % ALL_PROJECTS.length];
+      const prv = ALL_PROJECTS[(safeIdx - 1 + ALL_PROJECTS.length) % ALL_PROJECTS.length];
+      let fromProjects = false;
+      try {
+        fromProjects = sessionStorage.getItem("mcv:fromProjects") === "1" || (document.referrer || "").includes("projects.html");
+      } catch (e) {}
+      const back = fromProjects
+        ? `<a class="mcv-back" href="${esc(BASE + "/projects.html")}">${BACK_ARROW_SVG}<span>Back to all projects</span></a>`
+        : backHome;
+      page.innerHTML = renderProjectDetail(p, safeIdx, prv, nxt, back);
       container.appendChild(page);
+      bindLightbox(page);
     }
+  }
+
+  function bindLightbox(root) {
+    let lb = document.getElementById("mcv-lightbox");
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.id = "mcv-lightbox";
+      lb.className = "mcv-lightbox";
+      lb.setAttribute("role", "dialog");
+      lb.setAttribute("aria-modal", "true");
+      lb.setAttribute("aria-label", "Full screenshot preview");
+      lb.innerHTML =
+        `<button type="button" class="mcv-lb-close" aria-label="Close preview">Close ✕</button>` +
+        `<img class="mcv-lb-img" alt="">` +
+        `<div class="mcv-lb-cap"></div>`;
+      document.body.appendChild(lb);
+      const close = () => lb.classList.remove("open");
+      lb.addEventListener("click", ev => {
+        if (ev.target === lb || ev.target.closest(".mcv-lb-close")) close();
+      });
+      document.addEventListener("keydown", ev => {
+        if (ev.key === "Escape" && lb.classList.contains("open")) close();
+      });
+    }
+    const lbImg = lb.querySelector(".mcv-lb-img");
+    const lbCap = lb.querySelector(".mcv-lb-cap");
+    root.querySelectorAll(".mcv-shot, .mcv-cover").forEach(el => {
+      el.addEventListener("click", () => {
+        const img = el.querySelector("img");
+        if (!img) return;
+        const cap = el.querySelector(".mcv-shot-cap");
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || "";
+        lbCap.textContent = cap ? cap.textContent.trim() : (img.alt || "");
+        lb.classList.add("open");
+      });
+    });
+  }
+
+  function renderProjectDetail(p, idx, prv, nxt, back) {
+    const liveLink = (p.links.find(l => /live|site|demo/i.test(l.label)) || {}).href || "";
+    const ghLink = (p.links.find(l => /github/i.test(l.label)) || {}).href || "";
+    const actions =
+      (liveLink ? `<a class="mcv-btn primary" href="${esc(liveLink)}" target="_blank" rel="noopener noreferrer">View live ↗</a>` : "") +
+      (ghLink ? `<a class="mcv-btn" href="${esc(ghLink)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : "");
+
+    const metaCells = p.role
+      ? [
+          ["Year", p.year || "2026"],
+          ["Role", p.role],
+          ["Client", p.client || "Personal"]
+        ]
+      : [
+          ["Category", p.category],
+          ["Index", `${String(idx + 1).padStart(2, "0")} / ${String(ALL_PROJECTS.length).padStart(2, "0")}`],
+          ["Status", "Shipped"]
+        ];
+    const metaHtml = `<dl class="mcv-meta">${metaCells.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+
+    const featsHtml = p.features && p.features.length ? `<ul class="mcv-list">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : "";
+    const storyHtml = p.story
+      ? `<section class="mcv-section"><span class="mcv-pill">Story</span>` +
+          `<div class="mcv-card">` +
+            `<div class="mcv-story-part"><h3>The brief</h3><p>${esc(p.story.brief)}</p></div>` +
+            `<div class="mcv-div"></div>` +
+            `<div class="mcv-story-part"><h3>Outcome</h3><p>${esc(p.story.outcome)}</p>${featsHtml}</div>` +
+          `</div>` +
+        `</section>`
+      : (featsHtml ? `<section class="mcv-section"><span class="mcv-pill">Highlights</span><div class="mcv-card"><div class="mcv-story-part"><ul class="mcv-list" style="margin-top:0">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></div></section>` : "");
+
+    let galleryHtml = "";
+    if (p.gallery && p.gallery.length) {
+      const shots = p.gallery.map(item =>
+        `<figure class="mcv-shot${item.wide ? " wide" : ""}${item.portrait ? " portrait" : ""}">` +
+          `<div class="mcv-shot-frame"><img src="${esc(asset(item.src))}" alt="${esc(p.name + " — " + item.label)}" loading="lazy"></div>` +
+          `<figcaption class="mcv-shot-cap"><span>${esc(item.label)}</span><span>${esc(item.meta || "")}</span></figcaption>` +
+        `</figure>`
+      ).join("");
+      galleryHtml = `<section class="mcv-section"><span class="mcv-pill">Screenshots</span><div class="mcv-gallery">${shots}</div></section>`;
+    } else if (p.gallerySlots) {
+      const slots = Array.from({ length: p.gallerySlots }, (_, i) => `<div class="mcv-slot">${IMG_ICON}<span>Gallery 0${i + 1} — placeholder</span></div>`).join("");
+      galleryHtml = `<section class="mcv-section"><span class="mcv-pill">Gallery</span><div class="mcv-gallery">${slots}</div></section>`;
+    }
+
+    const navHtml = p.story
+      ? `<section class="mcv-section"><span class="mcv-pill">Next Project</span>` +
+          `<a class="mcv-next" href="${esc(BASE + "/projects/" + nxt.slug + ".html")}">` +
+            `<div><div class="mcv-next-lbl">Up next · ${esc(nxt.category)}</div><h2 class="mcv-next-title">${esc(nxt.name)}</h2><p class="mcv-next-desc">${esc(nxt.description)}</p></div>` +
+            `<div class="mcv-next-thumb"><img src="${esc(asset("assets/projects/" + nxt.slug + ".webp"))}" alt="${esc(nxt.name)}"></div>` +
+          `</a>` +
+        `</section>`
+      : `<nav class="mcv-pager" aria-label="Project navigation">` +
+          `<a href="${esc(BASE + "/projects/" + prv.slug + ".html")}"><span>← Previous</span><strong>${esc(prv.name)}</strong></a>` +
+          `<a href="${esc(BASE + "/projects/" + nxt.slug + ".html")}"><span>Next →</span><strong>${esc(nxt.name)}</strong></a>` +
+        `</nav>`;
+
+    return (
+      back +
+      `<header class="mcv-detail-head">` +
+        `<div class="mcv-title-row"><h1 class="mcv-detail-title">${esc(p.name)}</h1><div class="mcv-actions">${actions}</div></div>` +
+        `<p class="mcv-tagline">${esc(p.tagline || p.description)}</p>` +
+      `</header>` +
+      `<div class="mcv-cover"><img src="${esc(asset("assets/projects/" + p.slug + ".webp"))}" alt="${esc(p.name)} screenshot"></div>` +
+      metaHtml +
+      storyHtml +
+      galleryHtml +
+      navHtml
+    );
   }
 
   function applySavedThemeEarly() {
