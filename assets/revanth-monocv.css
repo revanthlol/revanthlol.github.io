@@ -3,18 +3,57 @@
 /* Pre-paint theme lock (strictly before hydration so Framer's live Theme VT takes full control after) */
 html:not(.mcv-ready)[data-mcv-theme="dark"],
 html:not(.mcv-ready)[data-mcv-theme="dark"] body {
-  background: #0e0e0f !important;
+  background: #141311 !important;
   color-scheme: dark;
 }
 html:not(.mcv-ready)[data-mcv-theme="light"],
 html:not(.mcv-ready)[data-mcv-theme="light"] body {
-  background: #f6f6f6 !important;
+  background: #f7f3eb !important;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   html:not(.mcv-ready):not([data-mcv-theme="light"]),
   html:not(.mcv-ready):not([data-mcv-theme="light"]) body {
-    background: #0e0e0f !important;
+    background: #141311 !important;
+  }
+}
+
+/* Alabaster Paper (light) & Warm Charcoal (dark) theme tokens + Fibrous Paper texture */
+body {
+  --token-00f99384-2d4b-41d1-8b4c-32570e082e1e: #f7f3eb !important;
+  --token-6aa8a132-e900-471c-8f5b-114f449a82b7: #fdfbf7 !important;
+  background-color: var(--token-00f99384-2d4b-41d1-8b4c-32570e082e1e) !important;
+}
+body[data-framer-theme="dark"] {
+  --token-00f99384-2d4b-41d1-8b4c-32570e082e1e: #141311 !important;
+  --token-6aa8a132-e900-471c-8f5b-114f449a82b7: #1d1b18 !important;
+}
+@media (prefers-color-scheme: dark) {
+  body:not([data-framer-theme="light"]) {
+    --token-00f99384-2d4b-41d1-8b4c-32570e082e1e: #141311 !important;
+    --token-6aa8a132-e900-471c-8f5b-114f449a82b7: #1d1b18 !important;
+  }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483640;
+  opacity: 0.065;
+  mix-blend-mode: multiply;
+  background-repeat: repeat;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45 0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+body[data-framer-theme="dark"]::after {
+  mix-blend-mode: screen;
+  opacity: 0.045;
+}
+@media (prefers-color-scheme: dark) {
+  body:not([data-framer-theme="light"])::after {
+    mix-blend-mode: screen;
+    opacity: 0.045;
   }
 }
 
