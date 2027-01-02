@@ -619,14 +619,43 @@
         const txt = (el.textContent || "").trim();
         if (eduMap[txt]) el.textContent = eduMap[txt];
       });
-      eduSec.querySelectorAll("img").forEach(im => {
-        const s = im.getAttribute("src") || "";
-        if (s.includes("4EbuvMvZD0yeMz3l4BI4GYdxJE") || s.includes("7c5ku61BA1Ebf7JffpOTlAcBFA")) {
-          im.src = asset("assets/images/loyola-academy.png");
-          im.removeAttribute("srcset");
-          im.style.objectFit = "contain";
-          im.style.background = "#ffffff";
-          im.style.padding = "3px";
+      eduSec.querySelectorAll('[data-framer-name="wrapper-up"]').forEach(row => {
+        const txt = row.textContent || "";
+        const im = row.querySelector("img");
+        if (!im) return;
+        if (txt.includes("Student Council") || txt.includes("School of Motion")) {
+          if (!(im.getAttribute("src") || "").includes("student-council.webp")) {
+            im.src = asset("assets/images/student-council.webp");
+            im.removeAttribute("srcset");
+            im.alt = "Student Council — Loyola Academy";
+            im.style.objectFit = "contain";
+            im.style.background = "#ffffff";
+            im.style.padding = "2px";
+          }
+          const eduCards = eduSec.querySelector('[data-framer-name="container"]');
+          const expCards = document.querySelector('[data-framer-name="Experience"] [data-framer-name="cards"]');
+          if (eduCards && expCards) {
+            let cardWrap = row;
+            while (cardWrap && cardWrap.parentElement !== eduCards) cardWrap = cardWrap.parentElement;
+            if (cardWrap && cardWrap.parentElement === eduCards) {
+              expCards.appendChild(cardWrap);
+            }
+          }
+        } else if (txt.includes("Loyola Academy") || txt.includes("Berlin State")) {
+          if (!(im.getAttribute("src") || "").includes("loyola-academy.png")) {
+            im.src = asset("assets/images/loyola-academy.png");
+            im.removeAttribute("srcset");
+            im.alt = "Loyola Academy";
+            im.style.objectFit = "contain";
+            im.style.background = "#ffffff";
+            im.style.padding = "3px";
+          }
+          const h2 = row.querySelector("h2, h3");
+          if (h2 && !h2.querySelector("a")) {
+            const label = h2.textContent.trim();
+            h2.innerHTML = `<a href="https://loyolaacademy.edu.in/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">${esc(label)} ↗</a>`;
+            h2.querySelector("a").addEventListener("click", ev => ev.stopPropagation());
+          }
         }
       });
     }
