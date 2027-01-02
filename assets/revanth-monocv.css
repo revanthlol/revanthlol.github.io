@@ -971,6 +971,31 @@ body[data-mc-page="detail"] [data-framer-name="container-body"] > :not(#rev-mono
   font-weight: 500;
 }
 
+.rev-inline-loyola {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--token-71164062-22d0-44c8-aaa7-e60d256ad3db, rgba(0, 0, 0, 0.25));
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.rev-inline-loyola:hover {
+  color: var(--token-Z27XVqLlx, #2563eb);
+  text-decoration-color: currentColor;
+}
+.rev-inline-loyola img {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #ffffff !important;
+  padding: 1.5px !important;
+  object-fit: contain !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  flex: none;
+}
+
 /* Sidebar Partner at: Fresh 360 + LePrint stacked cleanly with zero clipping */
 [data-framer-name="Row/Currently"].rev-cur-row {
   align-items: flex-start !important;

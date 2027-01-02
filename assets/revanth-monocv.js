@@ -592,16 +592,18 @@
           (el.textContent.trim() === "Website & Technical Head" || el.textContent.trim() === "Website Head") &&
           !el.closest('[data-framer-name="wrapper-up"]')
         );
-        if (heads[0] && !heads[0].querySelector("a")) {
-          heads[0].innerHTML = '<a href="https://loyolaacademy.edu.in/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Website Head ↗</a>';
-          heads[0].querySelector("a").addEventListener("click", ev => ev.stopPropagation());
-        }
+        if (heads[0]) heads[0].textContent = "Website Head";
         if (heads[1]) heads[1].textContent = "Technical Head";
         card.querySelectorAll("p, span").forEach(el => {
-          if (el.children.length > 0) return;
+          if (el.children.length > 0 && !el.querySelector(".rev-inline-loyola")) return;
           const txt = el.textContent.trim();
-          if (txt === "Managing Student Council web presence and technical operations." || txt === "Building and maintaining the Student Council website and digital presence.") {
-            el.textContent = "Maintaining the main Loyola Academy website and Student Council digital presence.";
+          if (
+            txt === "Managing Student Council web presence and technical operations." ||
+            txt === "Building and maintaining the Student Council website and digital presence." ||
+            txt === "Maintaining the main Loyola Academy website and Student Council digital presence."
+          ) {
+            el.innerHTML = `<a class="rev-inline-loyola" href="https://loyolaacademy.edu.in/" target="_blank" rel="noopener noreferrer"><img src="${esc(asset("assets/images/loyola-academy.png"))}" alt="Loyola Academy"><span>I maintained the Loyola Academy website</span></a>`;
+            el.querySelector("a").addEventListener("click", ev => ev.stopPropagation());
           } else if (txt === "Leading council web presence and campus technical operations.") {
             el.textContent = "Leading campus event tech, systems setup, and technical operations.";
           }
