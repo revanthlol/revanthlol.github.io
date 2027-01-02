@@ -154,7 +154,9 @@ a[href*="projects/bentofy"],
 
 [data-framer-name="Row/Company"] img,
 img[src*="exp-ebin.svg"],
-img[src*="exp-fresh360.svg"] {
+img[src*="exp-fresh360.svg"],
+img[src*="loyola-academy.png"],
+img[src*="student-council.webp"] {
   background: #ffffff !important;
   border-radius: 5px !important;
   padding: 2px !important;

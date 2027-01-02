@@ -580,22 +580,28 @@
     if (expSec) {
       if (!expSec.dataset.revExp) {
         expSec.dataset.revExp = "1";
-        expSec.addEventListener("click", () => setTimeout(patchLinksAndCopy, 90));
+        expSec.addEventListener("click", () => {
+          setTimeout(patchLinksAndCopy, 60);
+          setTimeout(patchLinksAndCopy, 250);
+        });
       }
       expSec.querySelectorAll('.framer-MRymc').forEach(card => {
         if (!(card.textContent || "").includes("Student Council")) return;
         const heads = Array.from(card.querySelectorAll("p, span, h2, h3")).filter(el =>
           el.children.length === 0 &&
-          el.textContent.trim() === "Website & Technical Head" &&
+          (el.textContent.trim() === "Website & Technical Head" || el.textContent.trim() === "Website Head") &&
           !el.closest('[data-framer-name="wrapper-up"]')
         );
-        if (heads[0]) heads[0].textContent = "Website Head";
+        if (heads[0] && !heads[0].querySelector("a")) {
+          heads[0].innerHTML = '<a href="https://loyolaacademy.edu.in/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Website Head ↗</a>';
+          heads[0].querySelector("a").addEventListener("click", ev => ev.stopPropagation());
+        }
         if (heads[1]) heads[1].textContent = "Technical Head";
         card.querySelectorAll("p, span").forEach(el => {
           if (el.children.length > 0) return;
           const txt = el.textContent.trim();
-          if (txt === "Managing Student Council web presence and technical operations.") {
-            el.textContent = "Building and maintaining the Student Council website and digital presence.";
+          if (txt === "Managing Student Council web presence and technical operations." || txt === "Building and maintaining the Student Council website and digital presence.") {
+            el.textContent = "Maintaining the main Loyola Academy website and Student Council digital presence.";
           } else if (txt === "Leading council web presence and campus technical operations.") {
             el.textContent = "Leading campus event tech, systems setup, and technical operations.";
           }
@@ -670,12 +676,6 @@
             im.style.objectFit = "contain";
             im.style.background = "#ffffff";
             im.style.padding = "3px";
-          }
-          const h2 = row.querySelector("h2, h3");
-          if (h2 && !h2.querySelector("a")) {
-            const label = h2.textContent.trim();
-            h2.innerHTML = `<a href="https://loyolaacademy.edu.in/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">${esc(label)} ↗</a>`;
-            h2.querySelector("a").addEventListener("click", ev => ev.stopPropagation());
           }
         }
       });
