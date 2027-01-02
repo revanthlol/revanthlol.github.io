@@ -1,28 +1,17 @@
-# Static Website Clone
+# Revanth Roshan — Portfolio
 
-This is a standalone static HTML, CSS, and JS export cloned from **https://monocv.framer.website/** using [Uncage](https://github.com/Nightteye/uncage).
+Personal portfolio and CV site hosted at [revanthlol.github.io](https://revanthlol.github.io).
 
-## 📁 Exported Pages
-- [index.html](./index.html) (Source route: `/index`)
-- [projects/antimetal.html](./projects/antimetal.html) (Source route: `/projects/antimetal`)
-- [projects/bankly.html](./projects/bankly.html) (Source route: `/projects/bankly`)
-- [projects/bentofy.html](./projects/bentofy.html) (Source route: `/projects/bentofy`)
-- [projects/slate.html](./projects/slate.html) (Source route: `/projects/slate`)
+## Structure
 
-## 🚀 How to Run & Preview
+- `index.html` — Home page (bio, skills, stack, experience, education, selected work, links, contact)
+- `projects.html` — Full projects index
+- `projects/*.html` — Individual project case studies & screenshot galleries
+- `assets/revanth-monocv.css` — Theme, paper texture, responsive layout, and component styling
+- `assets/revanth-monocv.js` — Project data, dynamic detail renderer, lightbox, and shell enhancements
 
-### Option 1: Direct File Opening
-You can open `index.html` directly in any browser (or via VS Code "Live Server" extension).
+## Local Preview
 
-### Option 2: Local Static Server
 ```bash
 npm run preview
-# or
-npx serve .
 ```
-
-## 🌐 Deployment
-This folder is 100% static and ready to drag-and-drop to:
-- **Netlify** / **Vercel**
-- **GitHub Pages**
-- **Nginx / Apache** or S3 / Cloudflare Pages

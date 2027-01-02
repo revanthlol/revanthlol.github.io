@@ -619,7 +619,27 @@
         });
       }
       expSec.querySelectorAll('.framer-MRymc').forEach(card => {
-        if (!(card.textContent || "").includes("Student Council")) return;
+        const cTxt = card.textContent || "";
+        if (cTxt.includes("Ebin Tech") && cTxt.includes("Nov 2026") && cTxt.includes("Sep 2026")) {
+          const items = Array.from(card.querySelectorAll('[data-framer-name="wrapper-down"] > div > div, [data-framer-name="Description"] > div'));
+          const map = {
+            "Nov 2026": "Sep 2026",
+            "Sep 2026": "Nov 2026",
+            "Client websites & backends": "Full-stack web dev",
+            "Full-stack web dev": "Client websites & backends",
+            "Delivered client websites (Powermech, Malnadu Kitchen, GILD, Kitchen Bots, Sampradaya, New Music Palace) plus Windseal Backend, Ebin Growth & SocialMesh.": "Shipped ERP/CRM workflows, eligibility checks & Ebin Growth Engine.",
+            "Shipped ERP/CRM workflows, eligibility checks & Ebin Growth Engine.": "Delivered client websites (Powermech, Malnadu Kitchen, GILD, Kitchen Bots, Sampradaya, New Music Palace) plus Windseal Backend, Ebin Growth & SocialMesh."
+          };
+          if (!card.dataset.revChron) {
+            card.dataset.revChron = "1";
+            card.querySelectorAll("p, span, h3").forEach(el => {
+              if (el.children.length > 0 || el.closest('[data-framer-name="wrapper-up"]')) return;
+              const t = el.textContent.trim();
+              if (map[t]) el.textContent = map[t];
+            });
+          }
+        }
+        if (!cTxt.includes("Student Council")) return;
         const heads = Array.from(card.querySelectorAll("p, span, h2, h3")).filter(el =>
           el.children.length === 0 &&
           (el.textContent.trim() === "Website & Technical Head" || el.textContent.trim() === "Website Head") &&
@@ -655,26 +675,26 @@
         "Berlin State University": "Loyola Academy Degree and PG College",
         "BSc in Media Informatics": "B.Sc. Computer Science & Engg",
         "Sep 2013 – Jun 2017": "Jul 2024 – May 2027",
-        "2017": "6th Sem",
-        "Thesis on interface motion": "Hopscot — Major Project",
-        "How animation affects task completion.": "Cross-platform software KVM for Linux & Windows.",
-        "2016": "5th Sem",
-        "Lead, student game jam": "SlotForge — Mini Project",
-        "Ran a 48-hour jam with 60 students.": "Automated constraint-based academic timetable generator.",
-        "2013": "Jul 2024",
-        "Started the BSc": "Started B.Sc. CSE",
-        "Computer science, design and HCI.": "Currently in final year (6th semester).",
+        "2017": "Jul 2024",
+        "Thesis on interface motion": "Started B.Sc. CSE",
+        "How animation affects task completion.": "Joined Loyola Academy Degree and PG College (Jul 2024 – May 2027).",
+        "2016": "5th Sem · 3rd Yr",
+        "Lead, student game jam": "SlotForge & Student Council",
+        "Ran a 48-hour jam with 60 students.": "Built SlotForge (Mini Project) and served as Website & Technical Head on the Student Council.",
+        "2013": "6th Sem",
+        "Started the BSc": "Hopscot — Major Project",
+        "Computer science, design and HCI.": "Building cross-platform software KVM for Linux & Windows (graduating May 2027).",
         "School of Motion": "Student Council — Loyola Academy",
         "Certificate in Motion Design": "Website & Technical Head",
         "Sep 2018 – Jun 2019": "2026 – 2027",
         "2019": "3rd Year",
-        "Finished with honours": "Website & Technical Head",
-        "Animation principles, timing and easing.": "Managing Student Council web presence and technical operations.",
+        "Finished with honours": "Website Head",
+        "Animation principles, timing and easing.": "Maintaining the main Loyola Academy website and Student Council digital presence.",
         "2018": "2026–27",
         "Live": "2026–27",
-        "Started part-time": "Event & Campus Tech",
-        "Learning motion to bring it into code.": "Supporting college-wide technical & digital initiatives.",
-        "Joined as Web developer": "Event & Campus Tech",
+        "Started part-time": "Technical Head",
+        "Learning motion to bring it into code.": "Leading campus event tech, systems setup, and technical operations.",
+        "Joined as Web developer": "Technical Head",
         "Hopscot, LePrint, cyclr, typd, focusd, AppImageKit.": "Supporting college-wide technical & digital initiatives."
       };
       eduSec.querySelectorAll("p, span, h2, h3").forEach(el => {
