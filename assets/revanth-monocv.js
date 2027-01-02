@@ -510,14 +510,28 @@
       ],
     };
     Object.entries(metricMap).forEach(([name, [val, lbl, ico]]) => {
-      const box = document.querySelector(`[data-framer-name="${name}"]`);
-      if (!box) return;
-      const v = box.querySelector('[data-framer-name="Metric/Value"] p, [data-framer-name="Metric/Value"] span');
-      const l = box.querySelector('[data-framer-name="Metric/Label"] p, [data-framer-name="Metric/Label"] span');
-      if (v && !v.querySelector(".rev-metric-ico")) {
-        v.innerHTML = `<span class="rev-metric-ico">${ico}</span><span>${esc(val)}</span>`;
-      }
-      if (l) l.textContent = lbl;
+      document.querySelectorAll(`[data-framer-name="${name}"]`).forEach(box => {
+        const v = box.querySelector('[data-framer-name="Metric/Value"] p, [data-framer-name="Metric/Value"] span');
+        const l = box.querySelector('[data-framer-name="Metric/Label"] p, [data-framer-name="Metric/Label"] span');
+        if (v && !v.querySelector(".rev-metric-ico")) {
+          v.innerHTML = `<span class="rev-metric-ico">${ico}</span><span>${esc(val)}</span>`;
+        }
+        if (l) l.textContent = lbl;
+      });
+    });
+
+    document.querySelectorAll('[data-framer-name="profile-card"]').forEach(card => {
+      if (card.querySelector('[data-framer-name="Metric/Years"]') || card.querySelector(".rev-metrics-bar")) return;
+      const content = card.querySelector('[data-framer-name="ProfileCard/Content"]') || card.querySelector('[data-framer-name="ProfileCard/Layout"]') || card;
+      const bar = document.createElement("div");
+      bar.className = "rev-metrics-bar";
+      bar.innerHTML = Object.values(metricMap).map(([val, lbl, ico]) =>
+        `<div class="rev-metrics-cell">` +
+          `<div class="rev-metrics-val"><span class="rev-metric-ico">${ico}</span><span>${esc(val)}</span></div>` +
+          `<div class="rev-metrics-lbl">${esc(lbl)}</div>` +
+        `</div>`
+      ).join("");
+      content.appendChild(bar);
     });
 
     const curRow = document.querySelector('[data-framer-name="Row/Currently"]');
@@ -1292,6 +1306,11 @@
     }
     setTimeout(run, 250);
     setTimeout(run, 800);
+    let resizeT = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(run, 80);
+    }, { passive: true });
     setTimeout(() => {
       run();
       hideLoader();
