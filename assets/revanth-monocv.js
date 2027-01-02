@@ -671,6 +671,7 @@
         eduSec.dataset.revEdu = "1";
         eduSec.addEventListener("click", () => setTimeout(patchLinksAndCopy, 90));
       }
+      const needsEduChron = (eduSec.textContent || "").includes("Currently in final year (6th semester).");
       const eduMap = {
         "Berlin State University": "Loyola Academy Degree and PG College",
         "BSc in Media Informatics": "B.Sc. Computer Science & Engg",
@@ -684,6 +685,17 @@
         "2013": "6th Sem",
         "Started the BSc": "Hopscot — Major Project",
         "Computer science, design and HCI.": "Building cross-platform software KVM for Linux & Windows (graduating May 2027).",
+        ...(needsEduChron ? {
+          "6th Sem": "Jul 2024",
+          "Hopscot — Major Project": "Started B.Sc. CSE",
+          "Cross-platform software KVM for Linux & Windows.": "Joined Loyola Academy Degree and PG College (Jul 2024 – May 2027).",
+          "5th Sem": "5th Sem · 3rd Yr",
+          "SlotForge — Mini Project": "SlotForge & Student Council",
+          "Automated constraint-based academic timetable generator.": "Built SlotForge (Mini Project) and served as Website & Technical Head on the Student Council.",
+          "Jul 2024": "6th Sem",
+          "Started B.Sc. CSE": "Hopscot — Major Project",
+          "Currently in final year (6th semester).": "Building cross-platform software KVM for Linux & Windows (graduating May 2027)."
+        } : {}),
         "School of Motion": "Student Council — Loyola Academy",
         "Certificate in Motion Design": "Website & Technical Head",
         "Sep 2018 – Jun 2019": "2026 – 2027",
