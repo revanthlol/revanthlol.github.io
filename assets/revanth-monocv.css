@@ -137,6 +137,24 @@ a[href*="projects/bentofy"],
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+[data-framer-name="Metric/Label"] p,
+[data-framer-name="Metric/Label"] span {
+  font-size: 11px !important;
+  letter-spacing: -0.02em !important;
+  white-space: nowrap !important;
+}
+.rev-metric-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  vertical-align: 1px;
+  opacity: 0.72;
+}
+.rev-metric-ico svg {
+  width: 11px;
+  height: 11px;
+}
 [data-framer-name="Row/Currently"] {
   gap: 5px !important;
   flex-wrap: nowrap !important;

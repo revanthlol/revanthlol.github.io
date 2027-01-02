@@ -493,16 +493,30 @@
     });
 
     const metricMap = {
-      "Metric/Years": ["20", "Projects"],
-      "Metric/Projects": ["OSS", "Builds"],
-      "Metric/Clients": ["IN", "Base"],
+      "Metric/Years": [
+        "20+",
+        "Projects",
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>'
+      ],
+      "Metric/Projects": [
+        "8+",
+        "Clients",
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+      ],
+      "Metric/Clients": [
+        "2",
+        "Ventures",
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>'
+      ],
     };
-    Object.entries(metricMap).forEach(([name, [val, lbl]]) => {
+    Object.entries(metricMap).forEach(([name, [val, lbl, ico]]) => {
       const box = document.querySelector(`[data-framer-name="${name}"]`);
       if (!box) return;
       const v = box.querySelector('[data-framer-name="Metric/Value"] p, [data-framer-name="Metric/Value"] span');
       const l = box.querySelector('[data-framer-name="Metric/Label"] p, [data-framer-name="Metric/Label"] span');
-      if (v) v.textContent = val;
+      if (v && !v.querySelector(".rev-metric-ico")) {
+        v.innerHTML = `<span class="rev-metric-ico">${ico}</span><span>${esc(val)}</span>`;
+      }
       if (l) l.textContent = lbl;
     });
 
