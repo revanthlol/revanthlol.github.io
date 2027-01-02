@@ -639,6 +639,19 @@
             });
           }
         }
+        if (cTxt.includes("Independent & Client Builds") && cTxt.includes("Landing pages and email builds.")) {
+          const indMap = {
+            "Client websites & backends": "Open source software",
+            "Open-source tools (Hopscot, AppImageKit, cyclr, focusd, typd) and independent client site omrealtor.": "Open-source tools: Hopscot, AppImageKit, cyclr, focusd, typd & TextFX.",
+            "Open source software": "Independent client build",
+            "Landing pages and email builds.": "Designed and built the omrealtor property advisory website."
+          };
+          card.querySelectorAll("p, span, h3").forEach(el => {
+            if (el.children.length > 0 || el.closest('[data-framer-name="wrapper-up"]')) return;
+            const t = el.textContent.trim();
+            if (indMap[t]) el.textContent = indMap[t];
+          });
+        }
         if (!cTxt.includes("Student Council")) return;
         const heads = Array.from(card.querySelectorAll("p, span, h2, h3")).filter(el =>
           el.children.length === 0 &&
