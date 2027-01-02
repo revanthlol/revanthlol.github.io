@@ -600,9 +600,10 @@
           if (
             txt === "Managing Student Council web presence and technical operations." ||
             txt === "Building and maintaining the Student Council website and digital presence." ||
-            txt === "Maintaining the main Loyola Academy website and Student Council digital presence."
+            txt === "Maintaining the main Loyola Academy website and Student Council digital presence." ||
+            txt === "I maintained the Loyola Academy website"
           ) {
-            el.innerHTML = `<a class="rev-inline-loyola" href="https://loyolaacademy.edu.in/" target="_blank" rel="noopener noreferrer"><img src="${esc(asset("assets/images/loyola-academy.png"))}" alt="Loyola Academy"><span>I maintained the Loyola Academy website</span></a>`;
+            el.innerHTML = `Maintained the <a class="rev-inline-loyola" href="https://loyolaacademy.edu.in/" target="_blank" rel="noopener noreferrer"><img src="${esc(asset("assets/images/loyola-academy.png"))}" alt="Loyola Academy"><span>Loyola Academy</span></a> website.`;
             el.querySelector("a").addEventListener("click", ev => ev.stopPropagation());
           } else if (txt === "Leading council web presence and campus technical operations.") {
             el.textContent = "Leading campus event tech, systems setup, and technical operations.";
