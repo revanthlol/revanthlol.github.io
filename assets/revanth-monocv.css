@@ -194,6 +194,18 @@ a[href*="projects/bentofy"],
   color: var(--token-mAEp1Pfbw, rgba(0, 0, 0, 0.55));
   white-space: nowrap;
 }
+[data-framer-name="profile-card"]:has([data-framer-name="Metric/Years"]) .rev-metrics-bar {
+  display: none !important;
+}
+@media (max-width: 1199.98px) {
+  [data-framer-name="ProfileCard/Layout"] {
+    align-items: stretch !important;
+  }
+  [data-framer-name="ProfileCard/Photo"] {
+    height: auto !important;
+    align-self: stretch !important;
+  }
+}
 [data-framer-name="Row/Currently"] {
   gap: 5px !important;
   flex-wrap: nowrap !important;

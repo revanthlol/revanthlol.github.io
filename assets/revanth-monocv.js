@@ -521,7 +521,12 @@
     });
 
     document.querySelectorAll('[data-framer-name="profile-card"]').forEach(card => {
-      if (card.querySelector('[data-framer-name="Metric/Years"]') || card.querySelector(".rev-metrics-bar")) return;
+      const existingBar = card.querySelector(".rev-metrics-bar");
+      if (card.querySelector('[data-framer-name="Metric/Years"]')) {
+        if (existingBar) existingBar.remove();
+        return;
+      }
+      if (existingBar) return;
       const content = card.querySelector('[data-framer-name="ProfileCard/Content"]') || card.querySelector('[data-framer-name="ProfileCard/Layout"]') || card;
       const bar = document.createElement("div");
       bar.className = "rev-metrics-bar";
