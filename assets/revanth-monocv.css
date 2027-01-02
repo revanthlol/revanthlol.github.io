@@ -120,6 +120,7 @@ a[href*="framer.link"],
 [data-framer-name="Tools"],
 [data-framer-name="Links/Container"],
 [data-framer-name="Row/Currently"],
+[data-framer-name="Button/LinkedIn"],
 a[href*="projects/slate"],
 a[href*="projects/antimetal"],
 a[href*="projects/bankly"],
@@ -204,6 +205,18 @@ a[href*="projects/bentofy"],
   [data-framer-name="ProfileCard/Photo"] {
     height: auto !important;
     align-self: stretch !important;
+  }
+}
+@media (max-width: 809.98px) {
+  [data-framer-name="container-profile"],
+  [data-framer-name="container-body"] {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    box-sizing: border-box !important;
+  }
+  [data-framer-name="About"],
+  [data-framer-name="About"] [data-framer-component-type="RichTextContainer"] {
+    overflow: visible !important;
   }
 }
 [data-framer-name="Row/Currently"] {
